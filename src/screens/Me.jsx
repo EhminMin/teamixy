@@ -59,7 +59,7 @@ function LookEditor({ slot }) {
             <span className="look-card__nick">{state.me.nick}</span>
             {state.look.title ? <TitleBadge id={state.look.title} /> : <span className="t-caption subtle">Без підпису</span>}
           </div>
-          <Button variant="gold" icon={Send} onClick={() => navigate('spin')}>Крутки · {String(state.coins).padStart(6, '0')}</Button>
+          <Button variant="gold" icon={Sparkles} onClick={() => navigate('spin')}>Крутки · {state.coins}</Button>
         </div>
         <div className="look-card__picker">
           <div className="look-seg">
@@ -97,7 +97,7 @@ function LookEditor({ slot }) {
             })}
           </div>
           <p className="look-card__count">У колекції {mine.length} з {all.length}{slot === 'banner' ? ' банерів' : ''}. Решту — у крутках.</p>
-          {slot === 'banner' && <Button size="sm" variant="secondary" icon={Send} className="look-card__more" onClick={() => navigate('spin')}>Вибити ще в крутках</Button>}
+          {slot === 'banner' && <Button size="sm" variant="secondary" icon={Sparkles} className="look-card__more" onClick={() => navigate('spin')}>Вибити ще в крутках</Button>}
         </div>
       </section>
     </div>

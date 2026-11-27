@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw, Send } from 'lucide-react';
+import { RotateCcw, Send, Sparkles } from 'lucide-react';
 import { useStore, apiRequest } from '../state/store.jsx';
 import { navigate } from '../lib/router.jsx';
 import { Button, Modal, Alert, Tabs } from '../components/ui.jsx';
@@ -93,7 +93,7 @@ export default function Spin() {
               </div>
             </div>
             <div className="spin-actions">
-              <Button variant="gold" size="lg" icon={Send} disabled={!freeReady || spinning} onClick={() => start(true)}>
+              <Button variant="gold" size="lg" icon={Sparkles} disabled={!freeReady || spinning} onClick={() => start(true)}>
                 {freeReady ? 'Безкоштовна крутка' : `Наступна через ${timeLeft(nextFree - Date.now())}`}
               </Button>
               <Button size="lg" arrow disabled={!canPay || spinning} loading={false} onClick={() => start(false)}>

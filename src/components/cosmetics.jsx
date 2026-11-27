@@ -194,7 +194,7 @@ export function CoinHud() {
   const { state } = useStore();
   return (
     <Link to="spin" className="coin-hud" aria-label={`${state.coins} монет — відкрити крутки`} title="Монети Teamixy · крутки">
-      <Coins aria-hidden="true" /><HudDigits value={state.coins} />
+      <Coins aria-hidden="true" /><HudDigits value={state.coins} digits={0} />
     </Link>
   );
 }
