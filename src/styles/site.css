@@ -50,3 +50,20 @@
 .auth-sent { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1px solid var(--accent-border); }
 .auth-sent svg { flex: none; width: 22px; height: 22px; color: var(--accent-text); margin-top: 1px; }
 .auth-sent p { margin: 0; }
+
+/* ===== Мобільні правки ===== */
+/* Перемикачі на всю ширину: довший підпис («Сьогодні ввечері») отримує більше місця, а не вилазить із «таблетки» */
+.segmented--block button { flex: 1 1 auto; }
+@media (max-width: 599px) {
+  /* Картки теми інтерфейсу не виходять за екран */
+  .theme-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theme-card { min-width: 0; }
+  .theme-card__preview { overflow: hidden; }
+  .theme-card__preview i { width: 100%; max-width: 100%; }
+  .theme-card__preview i:first-child { width: 60%; }
+  .theme-card__preview i:last-child { width: 80%; }
+}
+@media (max-width: 899px) {
+  /* Низ футера: текст і перемикач UA/EN в один ряд з переносом, без накладання */
+  .site-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+}
