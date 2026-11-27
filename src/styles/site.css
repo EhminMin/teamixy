@@ -101,9 +101,9 @@
 [data-theme='light'] .home-hero::before { background: linear-gradient(90deg, rgba(10, 52, 66, 0.58) 0%, rgba(10, 52, 66, 0.26) 42%, rgba(10, 52, 66, 0) 78%) !important; }
 
 /* Кнопки зі стрілкою: стрілка завжди притиснута до правого краю, підпис по центру (як у Figma) */
-.btn--arrow { position: relative; justify-content: center; padding-right: 50px !important; }
-.btn--lg.btn--arrow { padding-right: 58px !important; }
-.btn--sm.btn--arrow { padding-right: 40px !important; }
+.btn--arrow { position: relative; justify-content: center; padding-left: 50px !important; padding-right: 50px !important; }
+.btn--lg.btn--arrow { padding-left: 58px !important; padding-right: 58px !important; }
+.btn--sm.btn--arrow { padding-left: 40px !important; padding-right: 40px !important; }
 .btn--arrow .btn__arrow { position: absolute; right: 6px; top: 50%; translate: 0 -50%; transform: none; margin: 0; }
 .btn--sm.btn--arrow .btn__arrow { right: 4px; }
 .btn--arrow:hover .btn__arrow { transform: none; }
@@ -127,3 +127,5 @@
 .look-summary__skin { width: 200px; height: 80px; flex: none; border-radius: 10px; object-fit: cover; background: #041016; }
 .look-summary__skin-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 @media (max-width: 599px) { .look-summary__showcase { flex-direction: column; align-items: stretch; margin: 16px 16px 0; } .look-summary__skin { width: 100%; height: auto; aspect-ratio: 5 / 2; } }
+
+.promo__go.btn--arrow { padding-left: 20px !important; }
