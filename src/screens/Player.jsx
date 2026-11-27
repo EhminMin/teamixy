@@ -27,7 +27,7 @@ export default function Player({ id }) {
   );
 
   const blocked = state.blocked.includes(p.id);
-  const rf = resolvedFilters({ ...state.filters, game: p.games.some((g) => g.id === state.filters.game) ? state.filters.game : p.games[0].id }, state.me);
+  const rf = resolvedFilters({ ...state.filters, game: p.games.some((g) => g.id === state.filters.game) ? state.filters.game : (p.games[0]?.id || state.filters.game) }, state.me);
   const fit = fitFor(p, rf);
   const rep = reputation(p);
   const reliable = state.reliable.includes(p.id);

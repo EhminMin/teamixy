@@ -58,7 +58,7 @@ export function PlayerCard({ player, fit, rep, game }) {
       </div>
       {look.title && <div className="pcard__title"><TitleBadge id={look.title} size="sm" /></div>}
 
-      <div className="row gap-2"><GameBadge id={g.id} size="sm" /><RankBadge level={g.level} rank={g.rank} /></div>
+      {g ? <div className="row gap-2"><GameBadge id={g.id} size="sm" /><RankBadge level={g.level} rank={g.rank} /></div> : <span className="t-caption muted">Ще не додав(ла) ігор</span>}
 
       <dl className="pcard__facts">
         <div><dt><Globe2 aria-hidden="true" /><span className="sr-only">Мови</span></dt><dd>{player.langs.map(langShort).join(' · ')}</dd></div>
@@ -92,9 +92,11 @@ export function PlayerCard({ player, fit, rep, game }) {
 // Модуль 4 «Домовленість про гру»: запит «Пограємо?»
 export function InviteModal({ open, onClose, player, defaultGame }) {
   const { state, api, toast } = useStore();
-  const shared = player.games.filter((g) => GAMES.some((x) => x.id === g.id));
-  const [game, setGame] = useState(defaultGame || shared[0]?.id);
-  const [mode, setMode] = useState(gameById[defaultGame || shared[0]?.id]?.modes[0]);
+  // Гравець міг ще не заповнити профіль (games порожній) — тоді пропонуємо всі ігри
+  const gameIds = player.games.map((g) => g.id).filter((id) => gameById[id]);
+  const choices = gameIds.length ? gameIds : GAMES.map((g) => g.id);
+  const [game, setGame] = useState(defaultGame && gameById[defaultGame] ? defaultGame : choices[0]);
+  const [mode, setMode] = useState(gameById[defaultGame && gameById[defaultGame] ? defaultGame : choices[0]]?.modes[0]);
   const opts = React.useMemo(() => timeOptions(), [open]); // eslint-disable-line react-hooks/exhaustive-deps
   const [time, setTime] = useState(() => opts.find((o) => o.label.includes('20:00'))?.value || opts[1]?.value || 'now');
   const [msg, setMsg] = useState('');
@@ -133,7 +135,7 @@ export function InviteModal({ open, onClose, player, defaultGame }) {
         </div>
         <div className="form-2col">
           <Select label="Гра" value={game} onChange={(e) => { setGame(e.target.value); setMode(gameById[e.target.value].modes[0]); }}
-            options={shared.map((g) => ({ value: g.id, label: gameById[g.id].name }))} />
+            options={choices.map((id) => ({ value: id, label: gameById[id].name }))} />
           <Select label="Режим" value={mode} onChange={(e) => setMode(e.target.value)} options={gameById[game].modes.map((m) => ({ value: m, label: m }))} />
         </div>
         <Select label="Коли граємо" value={time} onChange={(e) => setTime(e.target.value)} options={opts} hint={`Зазвичай: ${scheduleSummary(player.schedule)}`} />

@@ -113,7 +113,7 @@ function Thread({ id }) {
           <Button type="submit" icon={Send}>Надіслати</Button>
         </form>
       </>)}
-      <InviteModal open={invite} onClose={() => setInvite(false)} player={p} defaultGame={p.games[0].id} />
+      <InviteModal open={invite} onClose={() => setInvite(false)} player={p} defaultGame={p.games[0]?.id} />
     </section>
   );
 }
