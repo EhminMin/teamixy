@@ -88,7 +88,7 @@ export default function Player({ id }) {
                   <Status status={p.status} lastSeen={p.lastSeen} />
                   <span>{p.name}{p.age ? `, ${p.age}` : ''}</span>
                   <span>Сервер: {p.region}</span>
-                  {p.gamesTogether > 0 && <span>Ігор разом: {p.gamesTogether}</span>}
+                  {p.gamesTogether > 0 && <span>{`Ігор разом: ${p.gamesTogether}`}</span>}
                 </div>
               </div>
             </div>
@@ -229,7 +229,7 @@ export default function Player({ id }) {
 
             <section className="card card--pad stack gap-3 profile-actions" aria-label="Дії">
               {agreed ? (
-                <Alert tone="success">Гру домовлено: {gameById[agreed.game].short}. <Link to={`invite-${agreed.id}`}>Деталі та Discord</Link></Alert>
+                <Alert tone="success">{`Гру домовлено: ${gameById[agreed.game].short}.`} <Link to={`invite-${agreed.id}`}>Деталі та Discord</Link></Alert>
               ) : pending ? (
                 <Alert tone="info">Запрошення надіслано, очікуємо відповідь. <Link to={`invite-${pending.id}`}>Переглянути</Link></Alert>
               ) : null}

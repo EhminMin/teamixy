@@ -87,7 +87,7 @@ export default function Games() {
         {tab === 'out' && (out.length ? out.map((i) => <InviteRow key={i.id} inv={i} />) : <div className="card"><EmptyState art="inbox" title="Ви ще нікого не запрошували"><Button onClick={() => navigate('search')}>До пошуку</Button></EmptyState></div>)}
         {tab === 'sched' && (sched.length ? sched.map((i) => <InviteRow key={i.id} inv={i} />) : <div className="card"><EmptyState art="inbox" title="Запланованих ігор немає" /></div>)}
         {tab === 'done' && (<>
-          <p className="t-caption subtle">Відгук — до {REVIEW_WINDOW_H} год після гри.</p>
+          <p className="t-caption subtle">{`Відгук — до ${REVIEW_WINDOW_H} год після гри.`}</p>
           {done.length ? done.map((m) => <MatchRow key={m.id} m={m} />) : <div className="card"><EmptyState art="star" title="Зіграних ігор ще немає" text="Гра зʼявиться тут, коли настане домовлений час." /></div>}
         </>)}
       </div>
@@ -185,13 +185,13 @@ export function InviteDetail({ id }) {
             )}
             {st === 'accepted' && (
               <div className="agreed">
-                <div className="agreed__head"><span className="agreed__icon"><Check aria-hidden="true" /></span><div className="agreed__txt"><b>Гру домовлено — {timeLabel(inv.time).toLowerCase()}</b><p className="t-body-s muted">Далі — у Discord.</p></div></div>
+                <div className="agreed__head"><span className="agreed__icon"><Check aria-hidden="true" /></span><div className="agreed__txt"><b>{`Гру домовлено — ${timeLabel(inv.time).toLowerCase()}`}</b><p className="t-body-s muted">Далі — у Discord.</p></div></div>
                 {p.discord ? (
                   <div className="discord-tag">
                     <span className="stack"><span className="t-caption muted">Discord</span><b className="t-num">{p.discord}</b></span>
                     <Button size="xs" variant="secondary" icon={Copy} onClick={copy}>Копіювати</Button>
                   </div>
-                ) : <Alert tone="info">{p.nick} не вказав Discord — домовтеся в приватних повідомленнях.</Alert>}
+                ) : <Alert tone="info">{`${p.nick} не вказав Discord — домовтеся в приватних повідомленнях.`}</Alert>}
                 <div className="inv-actions">
                   {p.discord && <Button as="a" href="https://discord.com/app" target="_blank" rel="noreferrer noopener" arrow>Відкрити Discord</Button>}
                   <Button variant="secondary" icon={MessageSquare} onClick={() => navigate(`dm-${p.id}`)}>Написати</Button>
@@ -233,7 +233,7 @@ export function InviteDetail({ id }) {
       </Modal>
       <Modal open={modal === 'cancel'} onClose={() => setModal(null)} title={st === 'accepted' ? 'Скасувати домовлену гру?' : 'Скасувати запрошення?'} 
         footer={<><Button variant="ghost" onClick={() => setModal(null)}>Ні, залишити</Button><Button variant="danger" loading={busy === 'cancel'} onClick={() => act('cancel')}>Так, скасувати</Button></>}>
-        <p className="t-body-s muted">{p.nick} побачить це в «Мої ігри»{st === 'accepted' ? ' і в приватних повідомленнях' : ''}.</p>
+        <p className="t-body-s muted">{`${p.nick} побачить це в «Мої ігри»${st === 'accepted' ? ' і в приватних повідомленнях' : ''}.`}</p>
       </Modal>
       <Modal open={modal === 'counter'} onClose={() => setModal(null)} title="Запропонувати інший час"
         footer={<><Button variant="ghost" onClick={() => setModal(null)}>Скасувати</Button><Button loading={busy === 'counter'} onClick={() => act('counter')}>Запропонувати</Button></>}>

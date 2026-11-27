@@ -516,3 +516,59 @@ Object.assign(DICT, {
 });
 PATTERNS.push([/^Акаунт Google (.+)\. Оберіть нікнейм — його бачитимуть інші гравці\.$/, (m) => `Google account ${m[1]}. Choose a nickname — other players will see it.`]);
 Object.assign(DICT, { 'Вітрина · бачать інші гравці': 'Showcase · visible to other players', 'Вітрина': 'Showcase' });
+
+/* ---- Доповнення: рядки, яких бракувало (статуси, час, тости, помилки сервера) ---- */
+const MONTHS_GEN = { 'січня': 'January', 'лютого': 'February', 'березня': 'March', 'квітня': 'April', 'травня': 'May', 'червня': 'June', 'липня': 'July', 'серпня': 'August', 'вересня': 'September', 'жовтня': 'October', 'листопада': 'November', 'грудня': 'December' };
+const MONTHS_SHORT = { 'січ.': 'Jan', 'лют.': 'Feb', 'бер.': 'Mar', 'квіт.': 'Apr', 'трав.': 'May', 'черв.': 'Jun', 'лип.': 'Jul', 'серп.': 'Aug', 'вер.': 'Sep', 'жовт.': 'Oct', 'лист.': 'Nov', 'груд.': 'Dec' };
+const WEEKDAYS_SHORT = { 'пн': 'Mon', 'вт': 'Tue', 'ср': 'Wed', 'чт': 'Thu', 'пт': 'Fri', 'сб': 'Sat', 'нд': 'Sun' };
+Object.assign(DICT, {
+  'Вибивай прикраси для профілю: банери, рамки, підписи й скіни': 'Win profile cosmetics: banners, frames, titles and skins',
+  'Детальний пошук': 'Detailed search', 'Скинути всі фільтри': 'Reset all filters', 'Більше варіантів:': 'More options:',
+  'Новий гравець': 'New player', 'Новий гравець, ще без відгуків': 'New player, no reviews yet',
+  'Відгуків ще немає': 'No reviews yet', 'Таких відгуків немає': 'No reviews like that', 'Не грає в цю гру': 'Doesn’t play this game',
+  'Discord тепер доступний.': 'Discord is now available.', 'Спробуйте інших гравців.': 'Try other players.',
+  'Гравець': 'Player', 'Гравець побачить вашу відповідь.': 'The player will see your reply.',
+  'Ви заблокували цього гравця. Він не бачить ваш профіль і не зʼявляється в пошуку.': 'You blocked this player. They can’t see your profile and won’t appear in search.',
+  'Оберіть хоча б одну причину': 'Pick at least one reason', 'Чернетка залишилась на сторінці.': 'Your draft is still on the page.',
+  'без обмежень': 'no limit', 'Невідома дія': 'Unknown action', 'Ще не додав(ла) ігор': 'Hasn’t added any games yet',
+  'Ви вже надіслали запрошення цьому гравцю —': 'You’ve already sent this player an invite —',
+  'Кожну гру можна додати лише раз': 'Each game can be added only once', 'Фото має бути у форматі JPG, PNG або WebP': 'The photo must be JPG, PNG or WebP',
+  'Фото завелике': 'The photo is too large', 'Очікується JSON': 'JSON expected', 'Пароль задовгий': 'Password is too long',
+  'Вхід через Google не налаштовано': 'Google sign-in is not set up', 'Невідомий предмет': 'Unknown item',
+  'Цього предмета ще немає у вашій колекції': 'You don’t have this item yet', 'Гравця не знайдено': 'Player not found',
+  'Оберіть час гри': 'Pick a game time', 'Не можна запросити себе': 'You can’t invite yourself',
+  'Запрошення цьому гравцю недоступне': 'You can’t invite this player', 'Оберіть гру': 'Pick a game',
+  'Відповісти може лише той, кого запросили': 'Only the invited player can reply', 'Час гри вже минув — запропонуйте інший': 'That time has passed — suggest another one',
+  'Скасувати може лише автор запрошення': 'Only the sender can cancel the invite', 'Гра вже відбулася': 'The game has already happened',
+  'Запрошення вже закрите': 'This invite is already closed', 'Гра ще не почалась': 'The game hasn’t started yet',
+  'Невідомий канал': 'Unknown channel', 'Порожнє повідомлення': 'Empty message', 'Не можна написати собі': 'You can’t message yourself',
+  'Не знайдено': 'Not found', 'Завеликий запит (фото має бути до 2 МБ)': 'Request too large (photo must be up to 2 MB)', 'Некоректний JSON': 'Invalid JSON',
+  'Результати': 'Results', 'Профіль гравця': 'Player profile', 'Відгук': 'Review', 'Приватні повідомлення': 'Private messages',
+  'Дизайн-система': 'Design system', 'Завантаження': 'Loading', 'сьогодні': 'today', 'вчора': 'yesterday', 'завтра': 'tomorrow',
+});
+PATTERNS.push(
+  [/^(Сьогодні|сьогодні|Завтра|завтра|Вчора|вчора) о (\d{1,2}:\d\d)(\??)$/, (m) => {
+    const w = { сьогодні: 'today', завтра: 'tomorrow', вчора: 'yesterday' }[m[1].toLowerCase()];
+    const W = m[1][0] === m[1][0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w;
+    return `${W} at ${m[2]}${m[3]}`;
+  }],
+  [/^(пн|вт|ср|чт|пт|сб|нд), (\d{1,2}) ([а-яії]+\.) о (\d{1,2}:\d\d)$/i, (m) => MONTHS_SHORT[m[3]] && `${WEEKDAYS_SHORT[m[1].toLowerCase()]}, ${MONTHS_SHORT[m[3]]} ${m[2]} at ${m[4]}`],
+  [/^(\d{1,2}) ([а-яії]+)(, (\d{1,2}:\d\d))?$/, (m) => MONTHS_GEN[m[2]] && `${MONTHS_GEN[m[2]]} ${m[1]}${m[3] ? `, ${m[4]}` : ''}`],
+  [/^Гру домовлено · (.+) · (.+)$/, (m, tr) => `Game agreed · ${m[1]} · ${tr(m[2])}`],
+  [/^(.+) побачить це в «Мої ігри»( і в приватних повідомленнях)?\.$/, (m) => `${m[1]} will see this in “My games”${m[2] ? ' and in private messages' : ''}.`],
+  [/^(.+) · був (\d{1,2}:\d\d)$/, (m, tr) => `${tr(m[1])} · last seen ${m[2]}`],
+  [/^\+(\d+) монет за відгук$/, (m) => `+${m[1]} coins for a review`],
+  [/^(.+) — чекаємо відповідь (.+)\.$/, (m, tr) => `${tr(m[1])} — waiting for ${m[2]} to reply.`],
+  [/^(.+) — у надійних тіммейтах$/, (m) => `${m[1]} added to reliable teammates`],
+  [/^(.+) заблоковано$/, (m) => `${m[1]} blocked`],
+  [/^Заблокувати (.+)\?$/, (m) => `Block ${m[1]}?`],
+  [/^Шукаю \+(\d+) у (.+)$/, (m) => `Looking for +${m[1]} in ${m[2]}`],
+  [/^Відгук можна залишити протягом (\d+) годин після початку гри, один раз на гру\.$/, (m) => `You can leave a review within ${m[1]} hours after the game starts, once per game.`],
+  [/^(\d+) гравц(ів|я|і) підход(ять|ить)$/, (m) => `${m[1]} ${plural(m[1], 'player matches', 'players match')}`],
+  [/^Ви позначили, що гра не відбулася: (.+)\.$/, (m, tr) => { const t = tr(m[1][0].toUpperCase() + m[1].slice(1)); return `You marked that the game didn’t happen: ${/^I\b/.test(t) ? t : t[0].toLowerCase() + t.slice(1)}.`; }],
+  [/^(\d+) год (\d+) хв$/, (m) => `${m[1]} h ${m[2]} min`],
+  [/^(\d+) хв$/, (m) => `${m[1]} min`],
+  [/^Можна домовитись не більше ніж на (\d+) тижні вперед$/, (m) => `You can plan at most ${m[1]} weeks ahead`],
+  [/^Максимум (\d+) символів$/, (m) => `Up to ${m[1]} characters`],
+  [/^Вік — від (\d+) до (\d+) років$/, (m) => `Age must be ${m[1]}–${m[2]}`],
+);

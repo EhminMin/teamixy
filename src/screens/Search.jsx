@@ -137,7 +137,7 @@ export default function Search() {
         </aside>
       </div>
       <div className="mobile-cta">
-        <Button size="lg" block icon={SearchIcon} onClick={() => navigate('results')}>Показати {results.length} {results.length === 1 ? 'гравця' : 'гравців'}</Button>
+        <Button size="lg" block icon={SearchIcon} onClick={() => navigate('results')}>{`Показати ${results.length} ${results.length === 1 ? 'гравця' : 'гравців'}`}</Button>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { initI18n } from './i18n/index.js';
+import { initI18n, getLang, onLangChange, translate } from './i18n/index.js';
 import '@fontsource/montserrat/800-italic.css';
 import '@fontsource/montserrat/900-italic.css';
 import '@fontsource/roboto-condensed/600.css';
@@ -55,7 +55,10 @@ function Splash({ offline, onRetry }) {
 function App() {
   const route = useRoute();
   const { status, refresh } = useStore();
-  React.useEffect(() => { document.title = `${TITLES[route.name] || 'Teamixy'} · Teamixy`; }, [route.name]);
+  React.useEffect(() => {
+    const set = () => { const t = TITLES[route.name] || 'Teamixy'; document.title = `${getLang() === 'en' ? translate(t) : t} · Teamixy`; };
+    set(); return onLangChange(set);
+  }, [route.name]);
   if (status === 'loading' || status === 'offline') return <Splash offline={status === 'offline'} onRetry={refresh} />;
 
   const info = INFO_PAGES[route.name];

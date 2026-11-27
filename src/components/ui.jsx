@@ -203,7 +203,7 @@ export function Status({ status, lastSeen }) {
   return (
     <span className={cx('status', `status--${status}`)}>
       <span className="status__dot" aria-hidden="true" />
-      {STATUS[status]}{status === 'offline' && lastSeen ? ` · був ${new Date(lastSeen).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}` : ''}
+      {`${STATUS[status]}${status === 'offline' && lastSeen ? ` · був ${new Date(lastSeen).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}` : ''}`}
     </span>
   );
 }
