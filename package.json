@@ -6,7 +6,9 @@
     "dev": "concurrently -k -n api,web \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "node server/index.js",
-    "demo:remove": "node server/remove-demo.js"
+    "demo:remove": "node server/remove-demo.js",
+    "gmail:token": "node server/gmail-token.js",
+    "mail:test": "node server/mail-test.js"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +23,7 @@
     "cookie-parser": "^1.4.7",
     "express": "^4.22.3",
     "lucide-react": "^1.64.0",
+    "nodemailer": "^10.6.1",
     "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -32,13 +32,13 @@ import System from './screens/System.jsx';
 import Chat from './screens/Chat.jsx';
 import Dm from './screens/Dm.jsx';
 import Spin from './screens/Spin.jsx';
-import Auth from './screens/Auth.jsx';
+import Auth, { ResetPassword } from './screens/Auth.jsx';
 import Info, { INFO_PAGES } from './screens/Info.jsx';
 import { useStore } from './state/store.jsx';
 import { Button, EmptyState } from './components/ui.jsx';
 import { Notifier } from './components/notifier.jsx';
 
-const TITLES = { login: 'Вхід', register: 'Реєстрація', ...Object.fromEntries(Object.entries(INFO_PAGES).map(([k, v]) => [k, v.title])), home: 'Головна', search: 'Пошук', results: 'Результати', player: 'Профіль гравця', games: 'Ігри', invite: 'Запрошення', review: 'Відгук', me: 'Мій профіль', system: 'Дизайн-система', chat: 'Чат', dm: 'Приватні', spin: 'Крутки' };
+const TITLES = { login: 'Вхід', register: 'Реєстрація', forgot: 'Відновлення пароля', reset: 'Новий пароль', ...Object.fromEntries(Object.entries(INFO_PAGES).map(([k, v]) => [k, v.title])), home: 'Головна', search: 'Пошук', results: 'Результати', player: 'Профіль гравця', games: 'Ігри', invite: 'Запрошення', review: 'Відгук', me: 'Мій профіль', system: 'Дизайн-система', chat: 'Чат', dm: 'Приватні', spin: 'Крутки' };
 
 function Splash({ offline, onRetry }) {
   return (
@@ -59,8 +59,9 @@ function App() {
   if (status === 'loading' || status === 'offline') return <Splash offline={status === 'offline'} onRetry={refresh} />;
 
   const info = INFO_PAGES[route.name];
+  if (route.name === 'reset') return (<><AppShell route={route} anon><ResetPassword token={route.id} /></AppShell><Toasts /></>);
   if (status === 'anon') {
-    const screen = info ? <Info page={route.name} /> : <Auth mode={route.name === 'register' ? 'register' : 'login'} />;
+    const screen = info ? <Info page={route.name} /> : <Auth key={route.name === 'forgot' ? 'f' : 'a'} mode={['register', 'forgot'].includes(route.name) ? route.name : 'login'} />;
     return (<><AppShell route={route} anon>{screen}</AppShell><Toasts /></>);
   }
 

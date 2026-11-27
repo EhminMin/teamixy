@@ -21,6 +21,9 @@ services:
       # Демо-профілі на старті. Поставте false, щоб запустити «чистий» сайт.
       - key: SEED_DEMO
         value: "true"
+      # Пошта для відновлення пароля (Gmail API) додається вручну:
+      # сервіс → Environment → GMAIL_USER, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN
+      # (значення дає команда npm run gmail:token, інструкція в README).
 
 databases:
   - name: teamixy-db

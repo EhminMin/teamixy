@@ -484,3 +484,22 @@ PATTERNS.push(
   [/^Повідомлення отримано\. Ми відповімо на (.+)\.$/, (m) => `Message received. We’ll reply to ${m[1]}.`],
   [/^Ігор разом: (\d+)$/, (m) => `Games together: ${m[1]}`],
 );
+
+// --- Відновлення пароля ---
+Object.assign(DICT, {
+  'Забули': 'Forgot', 'пароль?': 'password?', 'Перевірте': 'Check your', 'пошту': 'email', 'Новий': 'New', 'пароль': 'password', 'Посилання': 'Link', 'недійсне': 'invalid',
+  'Вкажіть email акаунта — надішлемо посилання, щоб задати новий пароль.': 'Enter your account email — we’ll send a link to set a new password.',
+  'Надіслати посилання': 'Send link', 'Повернутися до входу': 'Back to log in', 'До входу': 'Back to log in',
+  'Якщо акаунт з адресою': 'If an account with', 'існує, ми надіслали на неї лист із посиланням для нового пароля. Посилання діє 60 хвилин.': 'exists, we’ve sent it an email with a link to set a new password. The link works for 60 minutes.',
+  'Листа немає? Перевірте папку «Спам» або «Промоакції» і зачекайте кілька хвилин.': 'No email? Check Spam or Promotions and wait a few minutes.',
+  'Повторіть пароль': 'Repeat password', 'Паролі не збігаються': 'Passwords don’t match', 'Зберегти пароль': 'Save password',
+  'Перевіряємо посилання': 'Checking the link', 'Посилання застаріло або вже використане': 'The link has expired or was already used',
+  'Посилання з листа діє 60 хвилин і лише один раз. Попросіть нове.': 'The email link works for 60 minutes and only once. Request a new one.',
+  'Надіслати нове посилання': 'Send a new link', 'До профілю': 'To profile',
+  'Посилання недійсне або застаріло. Попросіть нове.': 'The link is invalid or expired. Request a new one.',
+  'Ви увійшли з новим паролем. Інші пристрої вийшли з акаунта.': 'You’re logged in with the new password. Other devices were logged out.',
+  'На сторінці входу натисніть «Забули пароль?» і вкажіть email акаунта. Ми надішлемо лист із посиланням, яке діє 60 хвилин. Листа немає — перевірте «Спам» і «Промоакції».': 'On the login page press “Forgot password?” and enter your account email. We’ll send a link that works for 60 minutes. No email — check Spam and Promotions.',
+  'Email і хеш пароля (сам пароль ми не знаємо). На email надходять лише службові листи: відновлення й зміна пароля.': 'Email and a password hash (we don’t know the password itself). We only send service emails: password reset and change notices.',
+  'Відновлення пароля': 'Password reset', 'Новий пароль': 'New password',
+});
+PATTERNS.push([/^Акаунт (.+)\. Придумайте новий пароль — після збереження ви одразу увійдете\.$/, (m) => `Account ${m[1]}. Choose a new password — you’ll be logged in right after saving.`]);

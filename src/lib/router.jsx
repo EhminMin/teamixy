@@ -6,7 +6,7 @@ const stack = [];
 
 function parse(hash) {
   const h = (hash || '').replace(/^#/, '') || 'home';
-  const m = h.match(/^(player|invite|review|dm|me)-(.+)$/);
+  const m = h.match(/^(player|invite|review|dm|me|reset)-(.+)$/);
   if (m) return { name: m[1], id: m[2], key: h };
   return { name: h, id: null, key: h };
 }

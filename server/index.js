@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { q, one, all, tx, migrate } from './db.js';
 import { seedDemo } from './seed.js';
+import { sendMail, mailMode, resetEmail, passwordChangedEmail } from './mailer.js';
 import { GAMES, gameById, LANGS, STYLES, SLOTS, REVIEW_TAGS_POS, REVIEW_TAGS_NEG, REVIEW_WINDOW_H, INVITE_TIMEOUT_MIN } from '../src/data/demo.js';
 import { ITEMS, itemById, ECONOMY, rollItem } from '../src/data/cosmetics.js';
 import { CHANNELS, DM_REPLIES } from '../src/data/chat.js';
@@ -19,6 +20,11 @@ const PORT = Number(process.env.PORT) || 3000;
 const COOKIE = 'tmx_session';
 const SESSION_DAYS = 30;
 const H = 3600e3;
+const RESET_MIN = 60;
+
+// Адреса сайту для посилань у листах. На Render RENDER_EXTERNAL_URL задається автоматично.
+const siteUrl = (req) => (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+const mailLater = (to, msg) => sendMail({ to, ...msg }).catch((e) => console.error('Лист не надіслано:', e.message));
 
 /* ---------------- Утиліти ---------------- */
 const uid = (p) => p + crypto.randomBytes(6).toString('hex');
@@ -305,6 +311,52 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   res.json(await buildState(u.id));
 }));
 
+/* ---- Відновлення пароля ---- */
+app.post('/api/auth/forgot', wrap(async (req, res) => {
+  const email = str(req.body.email, 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { const e = new HttpError(422, 'Вкажіть коректний email'); e.fields = { email: e.message }; throw e; }
+  limit('forgot:' + req.ip, 10, 60 * 60e3);
+  limit('forgot:' + email, 3, 60 * 60e3);
+  const u = await one('SELECT id, email, nick FROM users WHERE email = $1 AND NOT is_demo', [email]);
+  if (u) {
+    const tokenValue = crypto.randomBytes(32).toString('base64url');
+    await q('UPDATE password_resets SET used_at = now() WHERE user_id = $1 AND used_at IS NULL', [u.id]); // старі посилання більше не діють
+    await q('INSERT INTO password_resets (id, user_id, expires_at) VALUES ($1, $2, now() + $3::interval)', [sha(tokenValue), u.id, `${RESET_MIN} minutes`]);
+    mailLater(u.email, resetEmail(u.nick, `${siteUrl(req)}/#reset-${tokenValue}`, RESET_MIN));
+  }
+  // Однакова відповідь незалежно від того, чи є такий акаунт (щоб не можна було перевіряти чужі email)
+  res.json({ ok: true });
+}));
+
+async function findReset(tokenValue) {
+  if (typeof tokenValue !== 'string' || tokenValue.length < 20) return null;
+  return one(`SELECT r.id, r.user_id, u.email, u.nick FROM password_resets r JOIN users u ON u.id = r.user_id
+              WHERE r.id = $1 AND r.used_at IS NULL AND r.expires_at > now()`, [sha(tokenValue)]);
+}
+
+app.get('/api/auth/reset/:token', wrap(async (req, res) => {
+  limit('resetcheck:' + req.ip, 30, 15 * 60e3);
+  const r = await findReset(req.params.token);
+  if (!r) fail(410, 'Посилання недійсне або застаріло. Попросіть нове.');
+  res.json({ ok: true, nick: r.nick });
+}));
+
+app.post('/api/auth/reset', wrap(async (req, res) => {
+  limit('reset:' + req.ip, 10, 15 * 60e3);
+  const password = typeof req.body.password === 'string' ? req.body.password : '';
+  if (password.length < 8 || password.length > 200) { const e = new HttpError(422, 'Пароль — щонайменше 8 символів'); e.fields = { password: e.message }; throw e; }
+  const r = await findReset(req.body.token);
+  if (!r) fail(410, 'Посилання недійсне або застаріло. Попросіть нове.');
+  await tx(async (db) => {
+    await db.q('UPDATE password_resets SET used_at = now() WHERE id = $1', [r.id]);
+    await db.q('UPDATE users SET password_hash = $2, last_seen = now() WHERE id = $1', [r.user_id, await bcrypt.hash(password, 10)]);
+    await db.q('DELETE FROM sessions WHERE user_id = $1', [r.user_id]); // вийти з усіх пристроїв
+  });
+  await createSession(res, r.user_id);
+  mailLater(r.email, passwordChangedEmail(r.nick, siteUrl(req) + '/'));
+  res.json(await buildState(r.user_id));
+}));
+
 app.post('/api/auth/logout', wrap(async (req, res) => {
   const token = req.cookies?.[COOKIE];
   if (token) await q('DELETE FROM sessions WHERE id = $1', [sha(token)]);
@@ -371,6 +423,8 @@ app.put('/api/account/password', needUser, wrap(async (req, res) => {
   await q('UPDATE users SET password_hash = $2 WHERE id = $1', [req.userId, await bcrypt.hash(next, 10)]);
   const token = req.cookies?.[COOKIE];
   await q('DELETE FROM sessions WHERE user_id = $1 AND id <> $2', [req.userId, sha(token || '')]);
+  const u2 = await one('SELECT email, nick FROM users WHERE id = $1', [req.userId]);
+  mailLater(u2.email, passwordChangedEmail(u2.nick, siteUrl(req) + '/'));
   res.json({ ok: true });
 }));
 
@@ -606,6 +660,8 @@ app.use((err, _req, res, _next) => {
 await migrate();
 if (process.env.SEED_DEMO !== 'false') await seedDemo();
 await q('DELETE FROM sessions WHERE expires_at < now()');
+console.log('Пошта:', { 'gmail-api': 'Gmail API', 'gmail-smtp': 'Gmail SMTP', console: 'не налаштована (листи виводяться в лог)' }[mailMode()]);
+setInterval(() => q("DELETE FROM password_resets WHERE expires_at < now() - interval '1 day'").catch(() => {}), 6 * H).unref();
 setInterval(() => demoTick().catch((e) => console.error('demoTick', e.message)), 4000).unref();
 setInterval(() => q('DELETE FROM sessions WHERE expires_at < now()').catch(() => {}), 6 * H).unref();
 app.listen(PORT, () => console.log(`Teamixy працює на http://localhost:${PORT}`));

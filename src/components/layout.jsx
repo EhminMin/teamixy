@@ -138,7 +138,7 @@ export function AppShell({ route, children, anon }) {
 
 // Оболонка для гостя: лише логотип, мова, тема і кнопка входу
 function AnonShell({ route, children }) {
-  const onAuth = route.name === 'login' || route.name === 'register' || !['rules', 'safety', 'ratings', 'help', 'contact', 'privacy', 'terms'].includes(route.name);
+  const onAuth = ['login', 'register', 'forgot', 'reset'].includes(route.name) || !['rules', 'safety', 'ratings', 'help', 'contact', 'privacy', 'terms'].includes(route.name);
   return (
     <>
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Перейти до змісту</a>
