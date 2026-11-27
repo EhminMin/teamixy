@@ -67,3 +67,7 @@
   /* Низ футера: текст і перемикач UA/EN в один ряд з переносом, без накладання */
   .site-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 }
+
+/* Горизонтальні смуги (вкладки, перемикачі) гортаються лише вбік, без вертикального «розгойдування» на телефоні */
+.tabs, .segmented, .tagscroll { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x; }
+.tabs button[aria-selected='true']::after { bottom: 0; }
