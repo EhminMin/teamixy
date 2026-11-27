@@ -71,3 +71,7 @@
 /* Горизонтальні смуги (вкладки, перемикачі) гортаються лише вбік, без вертикального «розгойдування» на телефоні */
 .tabs, .segmented, .tagscroll { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x; }
 .tabs button[aria-selected='true']::after { bottom: 0; }
+
+/* Кнопка «вгору» не закриває перемикач мови: у футері для неї лишається місце справа */
+.site-footer__bottom { padding-right: 72px; }
+@media (max-width: 767px) { .site-footer__bottom { padding-right: 64px; } }
