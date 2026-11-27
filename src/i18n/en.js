@@ -503,3 +503,15 @@ Object.assign(DICT, {
   'Відновлення пароля': 'Password reset', 'Новий пароль': 'New password',
 });
 PATTERNS.push([/^Акаунт (.+)\. Придумайте новий пароль — після збереження ви одразу увійдете\.$/, (m) => `Account ${m[1]}. Choose a new password — you’ll be logged in right after saving.`]);
+
+Object.assign(DICT, {
+  'Показати пароль': 'Show password', 'Сховати пароль': 'Hide password', 'або': 'or',
+  'Щонайменше 8 символів': 'At least 8 characters', 'Ваш пароль': 'Your password', 'Напр. NightFox': 'e.g. NightFox',
+  'Майже готово': 'Almost done', 'Майже': 'Almost', 'готово': 'done', 'Скасувати': 'Cancel',
+  'Не вдалося завантажити вхід через Google. Перевірте з’єднання': 'Couldn’t load Google sign-in. Check your connection',
+  'Не вдалося перевірити вхід через Google. Спробуйте ще раз': 'Couldn’t verify Google sign-in. Please try again',
+  'Цей акаунт створено через Google — натисніть «Увійти через Google» або відновіть пароль': 'This account was created with Google — use “Sign in with Google” or reset your password',
+  'Ви входите через Google, пароля в акаунта поки немає. Задайте його, якщо хочете входити ще й за email.': 'You sign in with Google, so the account has no password yet. Set one if you also want to sign in with email.',
+  'Задати пароль': 'Set password',
+});
+PATTERNS.push([/^Акаунт Google (.+)\. Оберіть нікнейм — його бачитимуть інші гравці\.$/, (m) => `Google account ${m[1]}. Choose a nickname — other players will see it.`]);

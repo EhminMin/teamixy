@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LogIn, UserPlus, Mail, Lock, UserRound, ArrowLeft, MailCheck, KeyRound } from 'lucide-react';
 import { useStore, apiRequest } from '../state/store.jsx';
 import { navigate, Link } from '../lib/router.jsx';
@@ -18,6 +18,7 @@ export default function Auth({ mode: initial = 'login' }) {
   const [errors, setErrors] = useState({});
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [google, setGoogle] = useState(null); // { credential, email, suggestedNick } — новий гравець із Google
   const reg = mode === 'register';
 
   const switchMode = (m) => { setMode(m); setErrors({}); setErr(null); navigate(m === 'register' ? 'register' : 'login'); };
@@ -49,6 +50,8 @@ export default function Auth({ mode: initial = 'login' }) {
     } finally { setBusy(false); }
   };
 
+  if (google) return <GoogleNick data={google} onBack={() => setGoogle(null)} />;
+
   return (
     <div className="auth-page">
       <div className="auth-bg" aria-hidden="true"><PhotoBg name="banner-palms" /></div>
@@ -60,13 +63,13 @@ export default function Auth({ mode: initial = 'login' }) {
           options={[{ value: 'login', label: 'Вхід', icon: LogIn }, { value: 'register', label: 'Реєстрація', icon: UserPlus }]} />
         <form className="auth-form" onSubmit={submit} noValidate>
           {err && <Alert tone="error">{err}</Alert>}
-          <TextInput id="a-email" label="Email" type="email" icon={Mail} autoComplete="email" value={email}
+          <TextInput id="a-email" label="Email" type="email" icon={Mail} autoComplete="email" placeholder="name@gmail.com" value={email}
             onChange={(e) => { setEmail(e.target.value); setErrors((x) => ({ ...x, email: null })); }} error={errors.email} />
           {reg && (
-            <TextInput id="a-nick" label="Нікнейм" icon={UserRound} autoComplete="nickname" value={nick} hint="3–20 символів, його бачать інші гравці"
+            <TextInput id="a-nick" label="Нікнейм" icon={UserRound} autoComplete="nickname" placeholder="Напр. NightFox" value={nick} hint="3–20 символів, його бачать інші гравці"
               onChange={(e) => { setNick(e.target.value); setErrors((x) => ({ ...x, nick: null })); }} error={errors.nick} />
           )}
-          <TextInput id="a-password" label="Пароль" type="password" icon={Lock} autoComplete={reg ? 'new-password' : 'current-password'} value={password}
+          <TextInput id="a-password" label="Пароль" type="password" icon={Lock} autoComplete={reg ? 'new-password' : 'current-password'} placeholder={reg ? 'Щонайменше 8 символів' : 'Ваш пароль'} value={password}
             hint={reg ? 'Щонайменше 8 символів' : undefined}
             onChange={(e) => { setPassword(e.target.value); setErrors((x) => ({ ...x, password: null })); }} error={errors.password} />
           {reg && (
@@ -78,6 +81,7 @@ export default function Auth({ mode: initial = 'login' }) {
           )}
           <Button type="submit" size="lg" block arrow loading={busy}>{reg ? 'Створити акаунт' : 'Увійти'}</Button>
         </form>
+        <GoogleSignIn onNeedNick={setGoogle} />
         <p className="t-caption muted auth-card__foot">
           {reg ? <>Вже є акаунт? <button type="button" className="link-btn" onClick={() => switchMode('login')}>Увійти</button></>
             : <>Ще немає акаунта? <button type="button" className="link-btn" onClick={() => switchMode('register')}>Зареєструватися</button>
@@ -99,6 +103,102 @@ function AuthFrame({ children, title, lead }) {
         {children}
       </section>
     </div>
+  );
+}
+
+
+/* ---------- Вхід через Google ---------- */
+let gsiPromise = null;
+const loadGsi = () => (gsiPromise ||= new Promise((resolve, reject) => {
+  if (window.google?.accounts?.id) return resolve(window.google);
+  const el = document.createElement('script');
+  el.src = 'https://accounts.google.com/gsi/client'; el.async = true; el.defer = true;
+  el.onload = () => resolve(window.google);
+  el.onerror = () => { gsiPromise = null; reject(new Error('gsi')); };
+  document.head.appendChild(el);
+}));
+
+function GoogleSignIn({ onNeedNick }) {
+  const { applyState, toast } = useStore();
+  const box = useRef(null);
+  const [clientId, setClientId] = useState(null);
+  const [err, setErr] = useState(null);
+
+  useEffect(() => { apiRequest('GET', '/config').then((c) => setClientId(c.googleClientId || null)).catch(() => {}); }, []);
+
+  useEffect(() => {
+    if (!clientId || !box.current) return undefined;
+    let dead = false;
+    loadGsi().then((google) => {
+      if (dead || !box.current) return;
+      google.accounts.id.initialize({
+        client_id: clientId,
+        callback: async ({ credential }) => {
+          setErr(null);
+          try {
+            const r = await apiRequest('POST', '/auth/google', { credential });
+            if (r.needNick) { onNeedNick({ credential, email: r.email, suggestedNick: r.suggestedNick }); return; }
+            applyState(r);
+            toast({ kind: 'success', title: `З поверненням, ${r.me.nick}` });
+            navigate('home');
+          } catch (ex) { setErr(ex.message); }
+        },
+      });
+      box.current.innerHTML = '';
+      google.accounts.id.renderButton(box.current, { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: Math.min(box.current.clientWidth || 320, 400), locale: 'uk' });
+    }).catch(() => setErr('Не вдалося завантажити вхід через Google. Перевірте з’єднання'));
+    return () => { dead = true; };
+  }, [clientId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!clientId) return null;
+  return (
+    <div className="stack gap-2">
+      <div className="auth-or" aria-hidden="true">або</div>
+      <div className="auth-google" ref={box} />
+      {err && <Alert tone="error">{err}</Alert>}
+    </div>
+  );
+}
+
+function GoogleNick({ data, onBack }) {
+  const { applyState, toast } = useStore();
+  const [nick, setNick] = useState(data.suggestedNick || '');
+  const [agree, setAgree] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [err, setErr] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e) => {
+    e.preventDefault(); setErr(null);
+    const f = {};
+    const n = validateNick(nick); if (n) f.nick = n;
+    if (!agree) f.agree = 'Потрібно погодитись з умовами та правилами';
+    setErrors(f);
+    if (Object.keys(f).length) return;
+    setBusy(true);
+    try {
+      const s = await apiRequest('POST', '/auth/google', { credential: data.credential, nick, agree });
+      applyState(s);
+      toast({ kind: 'success', title: `Вітаємо в Teamixy, ${s.me.nick}!`, text: 'Додайте гру й Discord — і вас зможуть знайти.' });
+      navigate('me');
+    } catch (ex) {
+      if (ex.fields && Object.keys(ex.fields).length) setErrors(ex.fields); else setErr(ex.message);
+    } finally { setBusy(false); }
+  };
+  return (
+    <AuthFrame title={<>Майже <span className="hl">готово</span></>} lead={`Акаунт Google ${data.email}. Оберіть нікнейм — його бачитимуть інші гравці.`}>
+      <form className="auth-form" onSubmit={submit} noValidate>
+        {err && <Alert tone="error">{err}</Alert>}
+        <TextInput id="g-nick" label="Нікнейм" icon={UserRound} autoComplete="nickname" placeholder="Напр. NightFox" value={nick} hint="3–20 символів, його бачать інші гравці"
+          onChange={(e) => { setNick(e.target.value); setErrors((x) => ({ ...x, nick: null })); }} error={errors.nick} />
+        <div className="stack gap-1">
+          <Checkbox checked={agree} onChange={(v) => { setAgree(v); setErrors((x) => ({ ...x, agree: null })); }}
+            label={<span>Мені є 13 років, я погоджуюсь з <Link to="terms">умовами</Link>, <Link to="rules">правилами чату</Link> і <Link to="privacy">політикою приватності</Link></span>} />
+          {errors.agree && <div className="field__error" role="alert">{errors.agree}</div>}
+        </div>
+        <Button type="submit" size="lg" block arrow loading={busy}>Створити акаунт</Button>
+      </form>
+      <p className="t-caption muted auth-card__foot"><button type="button" className="link-btn" onClick={onBack}>Скасувати</button></p>
+    </AuthFrame>
   );
 }
 
@@ -125,7 +225,7 @@ function Forgot() {
   return (
     <AuthFrame title={<>Забули <span className="hl">пароль?</span></>} lead="Вкажіть email акаунта — надішлемо посилання, щоб задати новий пароль.">
       <form className="auth-form" onSubmit={submit} noValidate>
-        <TextInput id="f-email" label="Email" type="email" icon={Mail} autoComplete="email" value={email}
+        <TextInput id="f-email" label="Email" type="email" icon={Mail} autoComplete="email" placeholder="name@gmail.com" value={email}
           onChange={(e) => { setEmail(e.target.value); setError(null); }} error={error} />
         <Button type="submit" size="lg" block arrow loading={busy}>Надіслати посилання</Button>
       </form>

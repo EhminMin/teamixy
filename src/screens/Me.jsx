@@ -416,6 +416,7 @@ function Settings() {
 /* ---------- Акаунт: email, пароль, вихід, видалення ---------- */
 function AccountSection() {
   const { state, api, logout, toast } = useStore();
+  const hasPw = state.me.hasPassword !== false;
   const [pw, setPw] = useState({ current: '', next: '' });
   const [pwErr, setPwErr] = useState({});
   const [pwBusy, setPwBusy] = useState(false);
@@ -426,7 +427,7 @@ function AccountSection() {
 
   const changePw = async () => {
     const e = {};
-    if (!pw.current) e.current = 'Введіть поточний пароль';
+    if (hasPw && !pw.current) e.current = 'Введіть поточний пароль';
     if (pw.next.length < 8) e.next = 'Новий пароль — щонайменше 8 символів';
     setPwErr(e);
     if (Object.keys(e).length) return;
@@ -453,21 +454,24 @@ function AccountSection() {
         <Button size="sm" variant="secondary" icon={LogOut} onClick={logout}>Вийти</Button>
       </div>
       <p className="t-body-s muted">Email для входу: <b>{state.me.email}</b>. Його не бачать інші гравці.</p>
+      {!hasPw && <p className="t-body-s muted">Ви входите через Google, пароля в акаунта поки немає. Задайте його, якщо хочете входити ще й за email.</p>}
       <div className="form-2col">
-        <TextInput id="f-pw-cur" label="Поточний пароль" type="password" autoComplete="current-password" value={pw.current} error={pwErr.current}
-          onChange={(e) => { setPw((x) => ({ ...x, current: e.target.value })); setPwErr((x) => ({ ...x, current: null })); }} />
+        {hasPw && <TextInput id="f-pw-cur" label="Поточний пароль" type="password" autoComplete="current-password" value={pw.current} error={pwErr.current}
+          onChange={(e) => { setPw((x) => ({ ...x, current: e.target.value })); setPwErr((x) => ({ ...x, current: null })); }} />}
         <TextInput id="f-pw-new" label="Новий пароль" type="password" autoComplete="new-password" value={pw.next} error={pwErr.next} hint="Щонайменше 8 символів"
           onChange={(e) => { setPw((x) => ({ ...x, next: e.target.value })); setPwErr((x) => ({ ...x, next: null })); }} />
       </div>
       <div className="row gap-3 wrap between">
-        <Button variant="secondary" icon={KeyRound} loading={pwBusy} onClick={changePw}>Змінити пароль</Button>
+        <Button variant="secondary" icon={KeyRound} loading={pwBusy} onClick={changePw}>{hasPw ? 'Змінити пароль' : 'Задати пароль'}</Button>
         <Button variant="ghost" icon={Trash2} onClick={() => setDel(true)}>Видалити акаунт</Button>
       </div>
       <Modal open={del} onClose={() => !delBusy && setDel(false)} title="Видалити акаунт назавжди?"
-        footer={<><Button variant="ghost" onClick={() => setDel(false)} disabled={delBusy}>Скасувати</Button><Button variant="danger" loading={delBusy} disabled={!delPw} onClick={remove}>Видалити</Button></>}>
+        footer={<><Button variant="ghost" onClick={() => setDel(false)} disabled={delBusy}>Скасувати</Button><Button variant="danger" loading={delBusy} disabled={hasPw && !delPw} onClick={remove}>Видалити</Button></>}>
         <div className="stack gap-3">
           <p className="t-body-s muted">Профіль, запрошення, повідомлення й відгуки буде видалено. Скасувати це неможливо.</p>
-          <TextInput id="f-del-pw" label="Пароль для підтвердження" type="password" autoComplete="current-password" value={delPw} error={delErr} onChange={(e) => { setDelPw(e.target.value); setDelErr(null); }} />
+          {hasPw
+            ? <TextInput id="f-del-pw" label="Пароль для підтвердження" type="password" autoComplete="current-password" value={delPw} error={delErr} onChange={(e) => { setDelPw(e.target.value); setDelErr(null); }} />
+            : delErr && <Alert tone="error">{delErr}</Alert>}
         </div>
       </Modal>
     </section>

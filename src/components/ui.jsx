@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, AlertCircle, CheckCircle2, Info, AlertTriangle, Star, Mic, MicOff, ArrowUpRight, Inbox, Film, Users, Search as SearchIcon } from 'lucide-react';
+import { X, AlertCircle, CheckCircle2, Info, AlertTriangle, Star, Mic, MicOff, ArrowUpRight, Inbox, Film, Users, Search as SearchIcon, Eye, EyeOff } from 'lucide-react';
 import { gameById, levelLabel } from '../data/demo.js';
 import { gameIcon, GAME_ICON_BG } from '../data/assets.js';
 import { useStore } from '../state/store.jsx';
@@ -58,11 +58,22 @@ export function Field({ label, optional, hint, error, counter, children, id: idP
 }
 
 export function TextInput({ id, label, optional, hint, error, icon: Icon, counterMax, value, ...rest }) {
+  const isPw = rest.type === 'password';
+  const [shown, setShown] = useState(false);
+  const props = isPw && shown ? { ...rest, type: 'text' } : rest;
   return (
     <Field id={id} label={label} optional={optional} hint={hint} error={error} counter={counterMax ? `${(value || '').length}/${counterMax}` : null}>
-      {(a) => Icon ? (
-        <div className="input-wrap"><Icon aria-hidden="true" /><input className="input" value={value} {...a} {...rest} /></div>
-      ) : <input className="input" value={value} {...a} {...rest} />}
+      {(a) => (Icon || isPw) ? (
+        <div className={cx('input-wrap', isPw && 'input-wrap--eye')}>
+          {Icon && <Icon aria-hidden="true" />}
+          <input className="input" value={value} {...a} {...props} />
+          {isPw && (
+            <button type="button" className="input-eye" aria-label={shown ? 'Сховати пароль' : 'Показати пароль'} aria-pressed={shown} onClick={() => setShown((v) => !v)}>
+              {shown ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            </button>
+          )}
+        </div>
+      ) : <input className="input" value={value} {...a} {...props} />}
     </Field>
   );
 }

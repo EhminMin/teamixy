@@ -87,7 +87,7 @@ function inviteView(i, me) {
 /* ---------------- Повний стан для поточного користувача ---------------- */
 async function buildState(me) {
   const [users, reviews, myInvites, myMatches, rel, blk, dms, chat, ingameRows] = await Promise.all([
-    all('SELECT id, is_demo, demo_status, nick, name, age, show_age, region, langs, mic, goal, styles, games, schedule, bio, discord, records, photo IS NOT NULL AS photo, photo_version, color, hue, look, last_seen, email, notifications, coins, inventory, last_free_spin, spins FROM users'),
+    all('SELECT id, is_demo, demo_status, nick, name, age, show_age, region, langs, mic, goal, styles, games, schedule, bio, discord, records, photo IS NOT NULL AS photo, photo_version, color, hue, look, last_seen, email, (password_hash IS NOT NULL) AS has_password, notifications, coins, inventory, last_free_spin, spins FROM users'),
     all('SELECT id, match_id, author_id, author_nick, target_id, rating, tags, text, game, created_at FROM reviews WHERE rating IS NOT NULL ORDER BY created_at DESC'),
     all('SELECT * FROM invites WHERE from_user = $1 OR to_user = $1 ORDER BY created_at DESC LIMIT 200', [me]),
     all('SELECT m.*, r.rating, r.tags, r.text, r.not_played FROM matches m LEFT JOIN reviews r ON r.match_id = m.id AND r.author_id = $1 WHERE (m.user_a = $1 OR m.user_b = $1) AND m.played_at <= now() ORDER BY m.played_at DESC LIMIT 100', [me]),
@@ -152,7 +152,7 @@ async function buildState(me) {
       id: meRow.id, email: meRow.email, nick: meRow.nick, name: meRow.name, hue: meRow.hue, age: meRow.age, showAge: meRow.show_age,
       region: meRow.region, langs: meRow.langs, mic: meRow.mic, goal: meRow.goal, styles: meRow.styles, games: meRow.games,
       schedule: meRow.schedule, bio: meRow.bio, discord: meRow.discord, records: meRow.records, photo: photoUrl(meRow),
-      color: meRow.color, notifications: meRow.notifications,
+      color: meRow.color, notifications: meRow.notifications, hasPassword: meRow.has_password,
     },
     coins: meRow.coins, inventory: meRow.inventory, look: meRow.look, lastFreeSpin: meRow.last_free_spin, spins: meRow.spins,
     reliable: rel.map((r) => r.target_id),
@@ -272,6 +272,17 @@ app.use('/api', wrap(auth));
 app.get('/api/health', wrap(async (_req, res) => { await q('SELECT 1'); res.json({ ok: true }); }));
 
 /* ---- Реєстрація і вхід ---- */
+async function insertUser(email, hash, nick) {
+  const id = uid('u');
+  const starter = ['b-dusk', 'f-steel', 't-rookie'];
+  const colors = ['#0a99b8', '#2666bf', '#6b33b8', '#b82680', '#b84d1a', '#1a9959'];
+  await q(`INSERT INTO users (id, email, password_hash, nick, discord, hue, color, coins, inventory, look, last_seen)
+           VALUES ($1, $2, $3, $4, '', $5, $6, $7, $8, $9, now())`,
+  [id, email, hash, nick, Math.floor(Math.random() * 360), colors[Math.floor(Math.random() * colors.length)], ECONOMY.start, starter,
+    { banner: 'b-dusk', frame: 'f-steel', title: 't-rookie', skin: null }]);
+  return id;
+}
+
 app.post('/api/auth/register', wrap(async (req, res) => {
   limit('reg:' + req.ip, 10, 60 * 60e3);
   const email = str(req.body.email, 120).toLowerCase();
@@ -287,14 +298,7 @@ app.post('/api/auth/register', wrap(async (req, res) => {
   if (!fields.nick && await one('SELECT 1 FROM users WHERE lower(nick) = lower($1)', [nick])) fields.nick = 'Цей нікнейм уже зайнятий';
   if (Object.keys(fields).length) { const e = new HttpError(422, Object.values(fields)[0]); e.fields = fields; throw e; }
 
-  const id = uid('u');
-  const hash = await bcrypt.hash(password, 10);
-  const starter = ['b-dusk', 'f-steel', 't-rookie'];
-  const colors = ['#0a99b8', '#2666bf', '#6b33b8', '#b82680', '#b84d1a', '#1a9959'];
-  await q(`INSERT INTO users (id, email, password_hash, nick, discord, hue, color, coins, inventory, look, last_seen)
-           VALUES ($1, $2, $3, $4, '', $5, $6, $7, $8, $9, now())`,
-  [id, email, hash, nick, Math.floor(Math.random() * 360), colors[Math.floor(Math.random() * colors.length)], ECONOMY.start, starter,
-    { banner: 'b-dusk', frame: 'f-steel', title: 't-rookie', skin: null }]);
+  const id = await insertUser(email, await bcrypt.hash(password, 10), nick);
   await createSession(res, id);
   res.status(201).json(await buildState(id));
 }));
@@ -304,11 +308,54 @@ app.post('/api/auth/login', wrap(async (req, res) => {
   limit('login:' + req.ip, 20, 15 * 60e3);
   limit('login:' + email, 8, 15 * 60e3);
   const u = await one('SELECT id, password_hash FROM users WHERE email = $1 AND NOT is_demo', [email]);
-  const ok = u && await bcrypt.compare(String(req.body.password || ''), u.password_hash);
-  if (!ok) fail(401, 'Невірний email або пароль');
+  const ok = u && u.password_hash && await bcrypt.compare(String(req.body.password || ''), u.password_hash);
+  if (!ok) fail(401, u && !u.password_hash ? 'Цей акаунт створено через Google — натисніть «Увійти через Google» або відновіть пароль' : 'Невірний email або пароль');
   await q('UPDATE users SET last_seen = now() WHERE id = $1', [u.id]);
   await createSession(res, u.id);
   res.json(await buildState(u.id));
+}));
+
+/* ---- Вхід через Google (Google Identity Services, перевірка ID-токена) ---- */
+const GOOGLE_TOKENINFO = process.env.GOOGLE_TOKENINFO_URL || 'https://oauth2.googleapis.com/tokeninfo';
+app.get('/api/config', (_req, res) => res.json({ googleClientId: process.env.GOOGLE_CLIENT_ID || null }));
+
+async function verifyGoogle(credential) {
+  const cid = process.env.GOOGLE_CLIENT_ID;
+  if (!cid) fail(404, 'Вхід через Google не налаштовано');
+  let j;
+  try {
+    const r = await fetch(`${GOOGLE_TOKENINFO}?id_token=${encodeURIComponent(String(credential || ''))}`);
+    if (!r.ok) throw new Error('bad token');
+    j = await r.json();
+  } catch { fail(401, 'Не вдалося перевірити вхід через Google. Спробуйте ще раз'); }
+  const issOk = j.iss === 'accounts.google.com' || j.iss === 'https://accounts.google.com';
+  if (j.aud !== cid || !issOk || String(j.email_verified) !== 'true' || !j.email) fail(401, 'Не вдалося перевірити вхід через Google. Спробуйте ще раз');
+  return { email: String(j.email).toLowerCase(), name: String(j.name || '') };
+}
+
+app.post('/api/auth/google', wrap(async (req, res) => {
+  limit('google:' + req.ip, 30, 15 * 60e3);
+  const g = await verifyGoogle(req.body.credential);
+  const u = await one('SELECT id FROM users WHERE email = $1 AND NOT is_demo', [g.email]);
+  if (u) {
+    await q('UPDATE users SET last_seen = now() WHERE id = $1', [u.id]);
+    await createSession(res, u.id);
+    return res.json(await buildState(u.id));
+  }
+  // Новий гравець: потрібен нікнейм і згода з правилами
+  const nick = str(req.body.nick, 40);
+  if (!nick) {
+    const guess = g.name.trim().replace(/\s+/g, '_').replace(/[^A-Za-zА-Яа-яҐґЄєІіЇїЁё0-9_.-]/g, '').slice(0, 20);
+    return res.json({ needNick: true, email: g.email, suggestedNick: validateNick(guess) ? '' : guess });
+  }
+  const fields = {};
+  const nErr = validateNick(nick); if (nErr) fields.nick = nErr;
+  if (!req.body.agree) fields.agree = 'Потрібно погодитись з умовами та правилами';
+  if (!fields.nick && await one('SELECT 1 FROM users WHERE lower(nick) = lower($1)', [nick])) fields.nick = 'Цей нікнейм уже зайнятий';
+  if (Object.keys(fields).length) { const e = new HttpError(422, Object.values(fields)[0]); e.fields = fields; throw e; }
+  const id = await insertUser(g.email, null, nick);
+  await createSession(res, id);
+  res.status(201).json(await buildState(id));
 }));
 
 /* ---- Відновлення пароля ---- */
@@ -417,7 +464,7 @@ app.put('/api/me/look', needUser, wrap(async (req, res) => {
 app.put('/api/account/password', needUser, wrap(async (req, res) => {
   limit('pw:' + req.userId, 10, 15 * 60e3);
   const u = await one('SELECT password_hash FROM users WHERE id = $1', [req.userId]);
-  if (!await bcrypt.compare(String(req.body.current || ''), u.password_hash)) { const e = new HttpError(422, 'Поточний пароль невірний'); e.fields = { current: e.message }; throw e; }
+  if (u.password_hash && !await bcrypt.compare(String(req.body.current || ''), u.password_hash)) { const e = new HttpError(422, 'Поточний пароль невірний'); e.fields = { current: e.message }; throw e; }
   const next = String(req.body.next || '');
   if (next.length < 8 || next.length > 200) { const e = new HttpError(422, 'Новий пароль — щонайменше 8 символів'); e.fields = { next: e.message }; throw e; }
   await q('UPDATE users SET password_hash = $2 WHERE id = $1', [req.userId, await bcrypt.hash(next, 10)]);
@@ -430,7 +477,7 @@ app.put('/api/account/password', needUser, wrap(async (req, res) => {
 
 app.delete('/api/account', needUser, wrap(async (req, res) => {
   const u = await one('SELECT password_hash FROM users WHERE id = $1', [req.userId]);
-  if (!await bcrypt.compare(String(req.body.password || ''), u.password_hash)) { const e = new HttpError(422, 'Пароль невірний'); e.fields = { password: e.message }; throw e; }
+  if (u.password_hash && !await bcrypt.compare(String(req.body.password || ''), u.password_hash)) { const e = new HttpError(422, 'Пароль невірний'); e.fields = { password: e.message }; throw e; }
   await q('DELETE FROM users WHERE id = $1', [req.userId]);
   res.clearCookie(COOKIE, { path: '/' });
   res.json({ ok: true });
