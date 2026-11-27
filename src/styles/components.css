@@ -115,7 +115,8 @@
 .input-eye svg { width: 18px; height: 18px; }
 .auth-or { display: flex; align-items: center; gap: 12px; margin: 2px 0; color: var(--text-3); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--border, rgba(255,255,255,.12)); }
-.auth-google { display: flex; justify-content: center; min-height: 44px; }
+.auth-google { display: flex; justify-content: center; min-height: 44px; color-scheme: light; }
+.auth-google iframe { color-scheme: light; background: transparent; border-radius: 999px; }
 
 /* ---------- Switch ---------- */
 .switch { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; user-select: none; min-height: 32px; }

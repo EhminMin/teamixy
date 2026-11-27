@@ -9,7 +9,7 @@
 /* ---------- Вхід / реєстрація ---------- */
 .main--auth { padding: 0 !important; }
 .auth-page { position: relative; min-height: calc(100vh - var(--header-h)); display: grid; place-items: center; padding: 48px 16px 64px; overflow: hidden; }
-.auth-bg { position: absolute; inset: 0; z-index: 0; }
+.auth-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .auth-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 35%, transparent), var(--bg) 92%); }
 .auth-card { position: relative; z-index: 1; width: 100%; max-width: 460px; padding: 32px; display: flex; flex-direction: column; gap: 16px; background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .auth-card__brand { display: flex; align-items: center; gap: 10px; }
