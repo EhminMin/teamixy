@@ -138,7 +138,7 @@ export default function Home() {
             <div className="promo-card__body">
               <span className="eyebrow">Крутка дня</span>
               <h3 className="t-h2">{freeReady ? <>Безкоштовна <span className="hl">крутка</span></> : <>Крути за <span className="hl">{ECONOMY.spinCost}</span></>}</h3>
-              <p className="t-body-s promo__lead">Банери, рамки, підписи, скіни — шанси відкриті</p>
+              <p className="t-body-s promo__lead">Вибивай прикраси для профілю: банери, рамки, підписи й скіни</p>
               <div className="promo-spin__row">
                 <div className="promo-spin__items">
                   {['b-palms', 's-gold', 'b-city'].map((id) => <ItemCard key={id} id={id} compact />)}

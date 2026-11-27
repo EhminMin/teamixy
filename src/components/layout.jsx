@@ -211,7 +211,6 @@ export function SiteFooter({ anon }) {
         <div className="site-footer__divider" />
         <div className="site-footer__bottom">
           <span>© 2026 Teamixy<span className="only-m"> · голос — у Discord</span></span>
-          <LangPill className="only-m-flex" />
           <span className="hide-m">монети внутрішні, без реальних грошей · голос — у Discord</span>
           <LangPill className="hide-m" />
         </div>

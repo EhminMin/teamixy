@@ -5,7 +5,7 @@ import { navigate } from '../lib/router.jsx';
 import { GAMES, gameById, LANGS, LEVELS, SLOTS, DAYS } from '../data/demo.js';
 import { validateNick, validateDiscord, validateAge, validateUrl, scheduleSummary, daysAgo } from '../lib/logic.js';
 import { Avatar, Button, ChipGroup, GameBadge, Segmented, Select, Switch, TextArea, TextInput, Alert, Tag, Modal, RankBadge, cx } from '../components/ui.jsx';
-import { Banner, TitleBadge, ItemCard, HudDigits } from '../components/cosmetics.jsx';
+import { Banner, TitleBadge, ItemCard, HudDigits, SkinArt } from '../components/cosmetics.jsx';
 import { ITEMS, TYPES, RARITY, itemById } from '../data/cosmetics.js';
 
 const SECTIONS = [
@@ -243,8 +243,18 @@ function Settings() {
                 <h2 id="h-look">Вигляд профілю</h2>
                 <p>Банер, рамка, підпис і скін — те, що бачать інші гравці</p>
               </div>
-              <Button icon={Send} onClick={() => navigate('me-look')}>Змінити вигляд</Button>
+              <Button icon={Sparkles} onClick={() => navigate('me-look')}>Змінити вигляд</Button>
             </div>
+            {state.look.skin && itemById[state.look.skin] && (
+              <div className={cx('look-summary__showcase', `r-${itemById[state.look.skin].rarity}`)}>
+                <SkinArt id={state.look.skin} className="look-summary__skin" />
+                <div className="look-summary__skin-info">
+                  <b>{itemById[state.look.skin].name}</b>
+                  <span className={cx('showcase__rarity', `r-${itemById[state.look.skin].rarity}`)}>Скін · {RARITY[itemById[state.look.skin].rarity].label}</span>
+                  <span className="t-caption muted">Вітрина · бачать інші гравці</span>
+                </div>
+              </div>
+            )}
             <div className="look-summary__chips">
               {SLOT_IDS.map((v) => <button key={v} type="button" className="slot-chip" onClick={() => navigate(v === 'banner' ? 'me-look' : `me-look-${v}`)}>{TYPES[v].label}</button>)}
             </div>

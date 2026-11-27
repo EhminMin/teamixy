@@ -447,11 +447,15 @@ app.put('/api/me', needUser, wrap(async (req, res) => {
 }));
 
 app.put('/api/me/look', needUser, wrap(async (req, res) => {
-  const u = await one('SELECT inventory FROM users WHERE id = $1', [req.userId]);
-  const look = {};
+  const u = await one('SELECT inventory, look FROM users WHERE id = $1', [req.userId]);
+  // Змінюємо лише ті слоти, що прийшли в запиті; решта лишається як є.
+  // Предмет, який уже одягнено, не перевіряємо повторно, щоб стара колекція не блокувала зміну іншого слота.
+  const cur = u.look || {};
+  const look = { banner: cur.banner ?? null, frame: cur.frame ?? null, title: cur.title ?? null, skin: cur.skin ?? null };
   for (const slot of ['banner', 'frame', 'title', 'skin']) {
-    const v = req.body?.[slot] ?? null;
-    if (v === null) { look[slot] = null; continue; }
+    if (!req.body || !(slot in req.body)) continue;
+    const v = req.body[slot] ?? null;
+    if (v === null || v === cur[slot]) { look[slot] = v; continue; }
     if (!itemById[v] || itemById[v].type !== slot) fail(422, 'Невідомий предмет');
     if (!u.inventory.includes(v)) fail(403, 'Цього предмета ще немає у вашій колекції');
     look[slot] = v;

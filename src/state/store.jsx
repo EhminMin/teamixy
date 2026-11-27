@@ -164,9 +164,11 @@ export function StoreProvider({ children }) {
       case 'equip': {
         const it = itemById[a.item];
         const type = it ? it.type : a.slot;
+        const prev = d.look;
         const look = { ...d.look, [type]: it ? a.item : null };
         patch(() => ({ look }));
-        api('PUT', '/me/look', look).catch(failToast);
+        // На сервер надсилаємо лише змінений слот; якщо не вийшло, повертаємо попередній вигляд
+        api('PUT', '/me/look', { [type]: look[type] }).catch((e) => { patch(() => ({ look: prev })); failToast(e); });
         return;
       }
       case 'chatAdd': {

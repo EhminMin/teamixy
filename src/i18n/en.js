@@ -515,3 +515,4 @@ Object.assign(DICT, {
   'Задати пароль': 'Set password',
 });
 PATTERNS.push([/^Акаунт Google (.+)\. Оберіть нікнейм — його бачитимуть інші гравці\.$/, (m) => `Google account ${m[1]}. Choose a nickname — other players will see it.`]);
+Object.assign(DICT, { 'Вітрина · бачать інші гравці': 'Showcase · visible to other players', 'Вітрина': 'Showcase' });

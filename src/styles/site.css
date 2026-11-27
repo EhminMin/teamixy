@@ -74,7 +74,7 @@
 
 /* Кнопка «вгору» не закриває перемикач мови: у футері для неї лишається місце справа */
 .site-footer__bottom { padding-right: 72px; }
-@media (max-width: 767px) { .site-footer__bottom { padding-right: 64px; } }
+@media (max-width: 767px) { .site-footer__bottom { padding-right: 0; } }
 
 /* ===== Спокійніша шапка й футер ===== */
 /* !important потрібен, бо старі файли стилів мають вужчі правила для тем (data-theme) */
@@ -99,3 +99,31 @@
 
 /* Світла тема, головна: легше затемнення фото зліва (як у Figma) */
 [data-theme='light'] .home-hero::before { background: linear-gradient(90deg, rgba(10, 52, 66, 0.58) 0%, rgba(10, 52, 66, 0.26) 42%, rgba(10, 52, 66, 0) 78%) !important; }
+
+/* Кнопки зі стрілкою: стрілка завжди притиснута до правого краю, підпис по центру (як у Figma) */
+.btn--arrow { position: relative; justify-content: center; padding-right: 50px !important; }
+.btn--lg.btn--arrow { padding-right: 58px !important; }
+.btn--sm.btn--arrow { padding-right: 40px !important; }
+.btn--arrow .btn__arrow { position: absolute; right: 6px; top: 50%; translate: 0 -50%; transform: none; margin: 0; }
+.btn--sm.btn--arrow .btn__arrow { right: 4px; }
+.btn--arrow:hover .btn__arrow { transform: none; }
+/* Промо-кнопка «Крутити» має static-позиціювання з макета: стрілка лишається в потоці, одразу після підпису */
+.promo__go .btn__arrow { position: static !important; transform: none !important; translate: none !important; }
+.promo__go.btn--arrow { padding-right: 6px !important; }
+
+/* Промо «Крутка дня» на телефоні: під заголовком підпис про прикраси, кнопка після нього, без порожнього місця */
+@media (max-width: 767px) {
+  .promo-card.promo-spin, .promo-card.promo-spin .promo-card__body { height: auto !important; min-height: 0 !important; }
+  .promo-card.promo-spin .promo-card__body { position: relative !important; inset: auto !important; display: flex !important; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px 22px !important; }
+  .promo-spin .promo-card__body > .eyebrow, .promo-spin .promo-card__body > .t-h2 { position: static !important; margin: 0 !important; }
+  .promo-spin .promo__lead { display: block !important; position: static !important; margin: 0 !important; max-width: 300px; font-size: 15px; line-height: 22px; }
+  .promo-spin__items { display: none !important; }
+  .promo-spin__row { margin: 6px 0 0 !important; padding: 0 !important; }
+  .promo-card.promo-spin .promo-card__body .promo__go { position: static !important; }
+}
+
+/* Мій профіль: одягнений скін видно у блоці «Вигляд профілю», як вітрину на сторінці гравця */
+.look-summary__showcase { display: flex; align-items: center; gap: 16px; margin: 16px 24px 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); }
+.look-summary__skin { width: 200px; height: 80px; flex: none; border-radius: 10px; object-fit: cover; background: #041016; }
+.look-summary__skin-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+@media (max-width: 599px) { .look-summary__showcase { flex-direction: column; align-items: stretch; margin: 16px 16px 0; } .look-summary__skin { width: 100%; height: auto; aspect-ratio: 5 / 2; } }
