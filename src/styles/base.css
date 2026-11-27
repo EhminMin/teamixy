@@ -1,0 +1,106 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background:
+    radial-gradient(800px 420px at 85% -10%, var(--bg-glow-1), transparent 70%),
+    radial-gradient(700px 400px at 0% 20%, var(--bg-glow-2), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-base) var(--ease-in-out), color var(--dur-base) var(--ease-in-out);
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--accent-soft-strong); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-4); top: -60px; z-index: 100;
+  background: var(--accent); color: var(--on-accent); padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* ---------- Typography ---------- */
+/* Заголовки — Rubik 900 (важкий, заокруглений) з чорним контуром і зсунутою тінню,
+   як титри San Andreas. Регістр звичайний — так читається краще. */
+.t-display, .t-h1, .t-h2, .t-h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.t-display, .t-h1 { -webkit-text-stroke: 2.5px var(--hard-shadow); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--hard-shadow); }
+.t-h2 { -webkit-text-stroke: 1.5px var(--hard-shadow); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--hard-shadow); }
+[data-theme='light'] .t-display, [data-theme='light'] .t-h1, [data-theme='light'] .t-h2 { -webkit-text-stroke: 0; text-shadow: 3px 3px 0 var(--accent-soft-strong); }
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.02em; }
+.t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+.t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.t-h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.t-h5 { font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: 700; margin: 0; }
+.t-h6 { font-size: var(--fs-h6); line-height: var(--lh-h6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); margin: 0; }
+/* Eyebrow — скошений cyan-«стікер» */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0;
+  font-family: var(--font-hud); font-weight: 700; font-size: 13px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--on-accent); background: var(--accent); padding: 4px 12px;
+  transform: skewX(-10deg); box-shadow: 3px 3px 0 var(--hard-shadow);
+}
+.hl { color: var(--accent-text); }
+.hl-warm { color: var(--warm); }
+.hl-gold { color: var(--gold); }
+.t-stat { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-stat); line-height: var(--lh-stat); font-variant-numeric: tabular-nums; }
+.t-hud { font-family: var(--font-display); font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.t-body-l { font-size: var(--fs-body-l); line-height: var(--lh-body-l); }
+.t-body { font-size: var(--fs-body); line-height: var(--lh-body); }
+.t-body-s { font-size: var(--fs-body-s); line-height: var(--lh-body-s); }
+.t-caption { font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.t-num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-2); }
+.subtle { color: var(--text-3); }
+.accent { color: var(--accent-text); }
+p { margin: 0; }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--grid-margin));
+  margin: 0 auto;
+  padding-inline: var(--grid-margin);
+}
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); }
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.wrap { flex-wrap: wrap; }
+.gap-1 { gap: var(--space-1); } .gap-2 { gap: var(--space-2); } .gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); } .gap-6 { gap: var(--space-6); } .gap-8 { gap: var(--space-8); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; scroll-behavior: auto !important;
+  }
+}
+.label-hud { font-family: var(--font-hud); font-weight: 700; font-size: 13px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); margin: 0; display: inline-flex; align-items: center; gap: 8px; }
+.label-hud::before { content: ''; width: 10px; height: 3px; background: var(--accent-ui); flex: none; }

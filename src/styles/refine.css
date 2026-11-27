@@ -1,0 +1,184 @@
+/* =========================================================================
+   Teamixy · «тихіша» версія інтерфейсу (v2)
+   Менше неонового світіння, менше заокруглень, тонші межі.
+   Відкат до v1: прибрати рядок `import './styles/refine.css'` у main.jsx.
+   ========================================================================= */
+
+:root {
+  --r-ctl: 10px;      /* кнопки, поля, сегменти, навігація */
+  --r-ctl-lg: 12px;   /* великі кнопки */
+  --r-pill: 6px;      /* теги, чіпи, бейджі */
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+}
+[data-theme='light'] { --line: rgba(4, 40, 47, 0.12); --line-strong: rgba(4, 40, 47, 0.24); }
+
+/* ---------- Кнопки: як банери — помірний радіус, без сяйва ---------- */
+.btn { border-radius: var(--r-ctl); }
+.btn--lg { border-radius: var(--r-ctl-lg); }
+.btn--primary, [data-theme='light'] .btn--primary {
+  background: #22d3ee; border: 1px solid transparent; box-shadow: none;
+}
+[data-theme='light'] .btn--primary { background: #22d3ee; }
+.btn--primary:hover:not(:disabled) { background: #67e8f9; box-shadow: none; transform: none; }
+.btn--primary:active:not(:disabled) { background: #06b6d4; box-shadow: none; transform: translateY(1px); }
+.btn--gold, .btn--gold:hover:not(:disabled) { background: #ffd23f; border: 1px solid transparent; box-shadow: none; }
+.btn--gold:hover:not(:disabled) { background: #ffdc5e; }
+.btn--secondary, [data-theme='dark'] .btn--secondary, :root:not([data-theme='light']) .btn--secondary {
+  border: 1px solid var(--line-strong); background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.btn--secondary:hover:not(:disabled) { background: var(--surface-3); border-color: var(--line-strong); }
+/* Стрілка в кнопці — заокруглений квадрат замість кола */
+.btn__arrow { border-radius: 7px; }
+.btn--lg .btn__arrow { border-radius: 8px; }
+.btn:hover .btn__arrow { transform: none; }
+.icon-btn, .pcard .icon-btn { border-radius: var(--r-ctl); }
+
+/* ---------- Навігація, сегменти, поля ---------- */
+.nav-link { border-radius: var(--r-ctl); }
+.nav-link.is-active { border-color: transparent; background: var(--accent-soft); color: var(--accent-text); }
+.header::after { box-shadow: none !important; opacity: 0.6; }
+.segmented { border-radius: 12px; border-color: var(--line); }
+.segmented button { border-radius: 8px; }
+.segmented button[aria-checked='true'], .segmented button[aria-selected='true'] { background: #22d3ee; box-shadow: none; }
+.look-seg .segmented { border-radius: 12px; }
+.look-seg .segmented button { border-radius: 8px; }
+.select, .input, .textarea, :root:not([data-theme='light']) .select, :root:not([data-theme='light']) .input, :root:not([data-theme='light']) .textarea {
+  border-color: var(--line-strong);
+}
+.chip, .slot-chip { border-radius: 8px; border-color: var(--line-strong); }
+.chip--removable, .chip--fixed { border-radius: 8px; }
+.tag { border-radius: var(--r-pill); }
+.lang-pill { border-radius: 8px; border-color: var(--line-strong) !important; }
+.lang-pill button { border-radius: 5px; }
+.coin-hud { border-radius: var(--r-ctl); border-color: var(--line-strong); }
+.theme-toggle__track { border-radius: 9px; }
+.quick .segmented { border-radius: 12px; }
+
+/* ---------- Прибираємо неонове сяйво ---------- */
+.card--interactive:hover, .ncard:hover, .item--btn:hover { box-shadow: none !important; }
+.quick { box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.45) !important; }
+.social-btn:hover { box-shadow: none; }
+.to-top { box-shadow: none !important; border: 0; background: #22d3ee; border-radius: 12px; }
+@media (max-width: 767px) { .to-top { border-radius: 10px; } }
+.avatar--f-cyan .avatar__ring { box-shadow: none; }
+.channel[aria-pressed='true'] { background: var(--accent-soft) !important; border-color: var(--accent-border); box-shadow: none !important; }
+.reel, [data-theme='light'] .reel { box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5) !important; }
+.reel__pin { box-shadow: none !important; }
+.reel__track .item.is-win { box-shadow: 0 0 0 2px var(--rc) !important; }
+.tabbar__item.is-active .tabbar__icon { box-shadow: none; }
+.promo-card { border-color: var(--line); }
+
+/* ---------- Тонші межі: картки, плитки, поля ---------- */
+.card, .pcard, .ncard, .rel, .set-card, .look-summary, .look-card, .spin-odds, .spin-earn, .chat, .chat-channels, .chat-dms, .chat-hidden, .thread, .dm-side, .invite-card, .invite-side, .review-card, .success-card, .search-form, .search-summary__card, .results-filters {
+  border-color: var(--line);
+}
+.ncard--active, .ncard:hover { border-color: var(--line-strong); }
+.ncard:hover .ncard__go { background: var(--surface-3); border-color: var(--line-strong); color: var(--text); }
+.ncard__go { border-color: var(--line-strong); border-radius: 8px; }
+.game-pick { border-color: var(--line); }
+.game-pick[aria-pressed='true'], .quick .game-pick[aria-pressed='true'] { border-color: var(--accent-border); }
+.item, .pick-card { border-color: var(--line); }
+.inv-facts div, .discord-tag, .my-game, .rec, .theme-card { border-color: var(--line); }
+.empty__art, .empty-card { border-color: var(--line); }
+.modal, .menu, .toast, .savebar__inner { border-color: var(--line-strong) !important; }
+
+/* ===================== v2.1 — правки після перегляду ===================== */
+
+/* 1. Перемикач теми — знову круглий (повзунок-кружок) */
+.theme-toggle__track { border-radius: 15px; }
+.theme-toggle__thumb { border-radius: 50%; }
+
+/* 2. Стрілка в кнопці: при наведенні «вилітає» вгору-вправо */
+.btn__arrow { overflow: hidden; position: relative; transition: background 160ms; }
+.btn__arrow svg { transition: transform 260ms cubic-bezier(.2, .8, .2, 1); }
+.btn:hover:not(:disabled) .btn__arrow svg { animation: arrowOut 420ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes arrowOut {
+  0% { transform: translate(0, 0); }
+  45% { transform: translate(140%, -140%); }
+  46% { transform: translate(-140%, 140%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .btn:hover .btn__arrow svg { animation: none; } }
+
+/* 3. Промо «Крутка дня»: заголовок і підпис читаються на фото */
+.promo-spin .photo-bg::after { background: linear-gradient(90deg, rgba(5, 14, 20, 0.78) 0%, rgba(5, 14, 20, 0.35) 55%, rgba(5, 14, 20, 0) 85%), linear-gradient(180deg, rgba(5, 14, 20, 0) 55%, rgba(5, 14, 20, 0.8) 100%); }
+.promo-spin .promo-card__body > .t-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff; }
+.promo-spin .promo-card__body > .t-h2 .hl { color: #67e8f9; -webkit-text-fill-color: #67e8f9; }
+.promo-spin .promo__lead { color: #e2f2f5; }
+.promo-chat .photo-bg::after { background: linear-gradient(180deg, rgba(5, 14, 20, 0.55) 0%, rgba(5, 14, 20, 0.15) 45%, rgba(5, 14, 20, 0.75) 100%); }
+
+/* 4. Крутки: неонова лінія-вказівник повертається */
+.reel__pin { box-shadow: 0 0 12px #22d3ee, 0 0 24px rgba(34, 211, 238, 0.6) !important; }
+.reel__track .item.is-win { box-shadow: 0 0 0 2px var(--rc), 0 0 22px color-mix(in srgb, var(--rc) 70%, transparent) !important; }
+
+/* 5. Рамка «Неон» — неонова за суттю */
+.avatar--f-cyan .avatar__ring { box-shadow: 0 0 calc(var(--av) * 0.14) rgba(34, 211, 238, 0.85), 0 0 calc(var(--av) * 0.3) rgba(34, 211, 238, 0.35); }
+
+/* 6. Другорядні кнопки — матові (розмиття фону), а не прозоре скло */
+.btn--secondary, :root:not([data-theme='light']) .btn--secondary {
+  background: rgba(20, 34, 42, 0.72); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+}
+.btn--secondary:hover:not(:disabled), :root:not([data-theme='light']) .btn--secondary:hover:not(:disabled) { background: rgba(32, 50, 60, 0.82); }
+[data-theme='light'] .btn--secondary { background: rgba(255, 255, 255, 0.78); border-color: rgba(4, 40, 47, 0.16); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+[data-theme='light'] .btn--secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.95); }
+[data-theme='light'] .home-hero .btn--secondary { background: rgba(20, 34, 42, 0.55); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.btn:disabled { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+[data-theme='light'] .btn--gold:disabled { background: rgba(255, 255, 255, 0.78); color: var(--text-2); border-color: rgba(4, 40, 47, 0.16); opacity: 1; }
+
+/* 7. Без капсу в кнопках, меню і вкладках — звичайний регістр */
+.btn, .nav-link, .tabs button, .back-btn, .dm-back, .slot-chip, .look-seg .segmented button { text-transform: none; letter-spacing: 0.01em; }
+.btn { font-size: 15px; }
+.btn--sm, .btn--xs { font-size: 14px; }
+.btn--lg { font-size: 16px; }
+.nav-link { font-size: 15px; letter-spacing: 0.01em; }
+.tabs button { font-size: 15px; }
+.tabbar__item { text-transform: none; }
+
+/* 8. Світла тема: панель статистики і рулетка — світлі, не «темні плями» */
+[data-theme='light'] .home-hero .stats { background: rgba(255, 255, 255, 0.72); border-color: rgba(4, 40, 47, 0.1); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+[data-theme='light'] .home-hero .stats .stat { border-left-color: rgba(4, 40, 47, 0.1); border-top-color: rgba(4, 40, 47, 0.1); }
+[data-theme='light'] .home-hero .stats .t-stat { background: linear-gradient(180deg, #06171c, #0891b2); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+[data-theme='light'] .home-hero .stat__label { color: #3d5a61; }
+[data-theme='light'] .reel { background: rgba(255, 255, 255, 0.72) !important; border-color: rgba(4, 40, 47, 0.12) !important; box-shadow: 0 16px 40px -16px rgba(4, 40, 47, 0.25) !important; }
+[data-theme='light'] .reel::before { background: linear-gradient(90deg, #f3f9fa, transparent) !important; }
+[data-theme='light'] .reel::after { background: linear-gradient(-90deg, #f3f9fa, transparent) !important; }
+[data-theme='light'] .reel__track .item { background: #fff; border-color: rgba(4, 40, 47, 0.12); color: var(--text); }
+[data-theme='light'] .reel__track .item .item__art { background: #eef4f6; }
+[data-theme='light'] .reel__pin { box-shadow: 0 0 10px rgba(8, 145, 178, 0.7) !important; background: #0891b2 !important; }
+
+/* ===================== v2.2 ===================== */
+/* Перемикач теми — у тій самій мові, що й решта: заокруглений прямокутник з квадратним повзунком */
+.theme-toggle__track { border-radius: 10px !important; border-color: var(--line-strong) !important; }
+.theme-toggle__thumb { border-radius: 7px !important; }
+/* Лічильник монет і перемикач — спокійна нейтральна межа замість ціанової */
+.coin-hud { border-color: var(--line-strong) !important; }
+.coin-hud:hover { border-color: var(--accent-border) !important; }
+/* Головна: фото-фон hero нерухомий, з'являється лише вміст */
+.page > .home > .home-hero { animation: none !important; }
+.home-hero__inner, .home-hero__stats { animation: pageUp 460ms cubic-bezier(.2, .7, .2, 1) both; }
+.home-hero__stats { animation-delay: 80ms; }
+.page > .home > .marquee-wrap { animation: none !important; }
+
+/* v2.3 — легка анімація стрілки: невеликий зсув угору-вправо замість «вильоту» */
+.btn:hover:not(:disabled) .btn__arrow svg { animation: none; transform: translate(2px, -2px); }
+.btn__arrow svg { transition: transform 200ms ease-out; }
+
+/* Широкі кнопки зі стрілкою: текст по центру, стрілка — біля правого краю (як у «Грати зараз») */
+.btn--block.btn--arrow, .btn--arrow[style*="width: 100%"], .search-summary__card > .btn--arrow, .mobile-cta .btn--arrow { position: relative; justify-content: center; padding-left: 56px; padding-right: 56px; }
+.btn--block.btn--arrow .btn__arrow, .search-summary__card > .btn--arrow .btn__arrow, .mobile-cta .btn--arrow .btn__arrow { position: absolute; right: 6px; top: 50%; margin: 0; translate: 0 -50%; }
+/* Кругла кнопка «…» — у тій самій формі, що й інші */
+.profile-actions .icon-btn, .icon-btn--outlined { border-radius: var(--r-ctl); }
+
+/* Кнопки поверх фото (hero, промо-картки): завжди темні матові, при наведенні — лише трохи світліші */
+.home-hero .btn--secondary, .promo-card .btn--secondary,
+[data-theme='light'] .home-hero .btn--secondary, [data-theme='light'] .promo-card .btn--secondary {
+  background: rgba(20, 34, 42, 0.55); color: #fff; border-color: rgba(255, 255, 255, 0.3);
+}
+.home-hero .btn--secondary:hover:not(:disabled), .promo-card .btn--secondary:hover:not(:disabled),
+[data-theme='light'] .home-hero .btn--secondary:hover:not(:disabled), [data-theme='light'] .promo-card .btn--secondary:hover:not(:disabled) {
+  background: rgba(20, 34, 42, 0.75); color: #fff; border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Заголовок hero: тінь через filter, щоб вона не просвічувала крізь градієнтний текст (як у Figma) */
+.home-hero .hero__title .hl { text-shadow: none !important; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45)); }

@@ -1,0 +1,242 @@
+/* =========================================================
+   Teamixy Design Tokens · «Cyan Coast» (значення збігаються зі змінними Figma: Primitives → Color Light/Dark)
+   Рівень 1 — примітиви. Рівень 2 — семантичні токени тем.
+   Компоненти використовують ЛИШЕ рівень 2.
+   ========================================================= */
+
+:root {
+  /* ---------- Primitive palette ---------- */
+  /* Figma · Primitives */
+  --night-950: #050e14; --night-50: #f2fbfc; --night-300: #a9c3c9; --night-400: #86a1a8;
+  --day-50: #eef7f8; --day-400: #6f8e95; --day-500: #557178; --day-600: #3d5a61; --day-950: #06171c;
+  --cyan-950: #031a20; --ink-glass: #04282f;
+
+  --cyan-300: #67e8f9;
+  --cyan-400: #22d3ee; /* бренд-заливка */
+  --cyan-500: #06b6d4;
+  --cyan-600: #0891b2;
+  --cyan-700: #0e7490;
+  --cyan-950: #04181d; /* ink на cyan */
+
+  --warm-400: #ff9a3c; /* помаранч смогу Лос-Сантоса — лише теплі акценти сцен */
+  --warm-700: #b45309;
+  --warm-950: #1a0d02;
+
+  --gold-400: #ffd23f; /* «Місію виконано», легендарні предмети */
+  --gold-700: #a16207;
+
+  --night-950: #071214;
+  --night-900: #0c1b1e;
+  --night-850: #112428;
+  --night-800: #173035;
+  --night-700: #1d363c;
+  --night-500: #587b82;
+  --night-400: #86a3a9;
+  --night-300: #a3bfc4;
+  --night-50: #eefafb;
+
+  --sand-0: #ffffff;
+  --sand-25: #f6efe6;
+  --sand-40: #fbf7f2;
+  --sand-50: #efe6da;
+  --sand-100: #e3d8cb;
+  --sand-300: #8c7f99;
+  --sand-400: #6b5f78;
+  --sand-500: #5a4e66;
+  --sand-950: #1a1320;
+
+  /* Захід сонця — фірмовий градієнт банерів і hero */
+  --sunset: linear-gradient(180deg, #0e4a5a 0%, #1f8fa3 35%, #ffb347 75%, #ff7a3c 100%);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Montserrat', 'Onest', system-ui, sans-serif; /* Black Italic: заголовки й цифри */
+  --font-hud: 'Roboto Condensed', 'Onest', system-ui, sans-serif; /* Bold: меню, кнопки, підписи */
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-display: 76px; --lh-display: 76px;
+  --fs-h1: 54px; --lh-h1: 58px;
+  --fs-h2: 38px; --lh-h2: 42px;
+  --fs-h3: 24px; --lh-h3: 28px;
+  --fs-h4: 18px; --lh-h4: 24px;
+  --fs-h5: 16px; --lh-h5: 22px;
+  --fs-h6: 12px; --lh-h6: 16px;
+  --fs-body-l: 18px; --lh-body-l: 28px;
+  --fs-body: 16px; --lh-body: 24px;
+  --fs-body-s: 14px; --lh-body-s: 20px;
+  --fs-caption: 12px; --lh-caption: 16px;
+  --fs-stat: 56px; --lh-stat: 56px;
+
+  /* ---------- Spacing (крок 4 px) ---------- */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-full: 999px;
+
+  /* ---------- Grid ---------- */
+  --container: 1200px;
+  --grid-gutter: 24px;
+  --grid-margin: 32px;
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Sizes ---------- */
+  --control-sm: 36px;
+  --control-md: 44px;
+  --control-lg: 52px;
+  --header-h: 68px;
+  --tabbar-h: 64px;
+
+  /* ---------- Rarity ---------- */
+  --r-common: #9aa3ae;
+  --r-rare: #22d3ee;
+  --r-epic: #c084fc;
+  --r-legendary: #ffd23f;
+}
+
+@media (max-width: 1023px) {
+  :root { --grid-gutter: 16px; --grid-margin: 24px; --fs-display: 54px; --lh-display: 56px; --fs-stat: 48px; --lh-stat: 48px; }
+}
+@media (max-width: 599px) {
+  :root {
+    --grid-margin: 16px;
+    --fs-display: 40px; --lh-display: 42px;
+    --fs-h1: 34px; --lh-h1: 38px;
+    --fs-h2: 28px; --lh-h2: 32px;
+    --fs-h3: 20px; --lh-h3: 24px;
+    --fs-stat: 36px; --lh-stat: 38px;
+    --header-h: 56px;
+  }
+}
+
+/* =========================================================
+   DARK — «Cyan Coast», нічне узбережжя (за замовчуванням)
+   ========================================================= */
+:root,
+[data-theme='dark'], [data-theme='light'] .home-hero {
+  color-scheme: dark;
+  --bg: #050e14;
+  --bg-glow-1: rgba(34, 211, 238, 0.14);
+  --bg-glow-2: rgba(34, 211, 238, 0.05);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-3: rgba(255, 255, 255, 0.12);
+  --solid: #0b1a22;              /* непрозорий фон для випадаючих списків */
+  --glass: rgba(8, 22, 30, 0.72);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.40);
+  --glass-stroke: rgba(255, 255, 255, 0.16);
+
+  --text: #f2fbfc;
+  --text-2: #a9c3c9;
+  --text-3: #86a1a8;
+  --hard-shadow: #000;
+
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-pressed: #06b6d4;
+  --on-accent: #031a20;
+  --accent-text: #22d3ee;
+  --accent-ui: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-soft-strong: rgba(34, 211, 238, 0.22);
+  --accent-border: rgba(34, 211, 238, 0.6);
+  --focus: #67e8f9;
+  --glow: 0 8px 28px rgba(34, 211, 238, 0.45);
+  --heading-shadow: rgba(34, 211, 238, 0.45);
+
+  --warm: #ff9a3c;
+  --warm-soft: rgba(255, 154, 60, 0.14);
+  --gold: #ffd23f;
+  --hud-cyan: #22d3ee;
+
+  --secondary: #c084fc;
+  --secondary-soft: rgba(192, 132, 252, 0.14);
+
+  --success: #4ade80;  --success-soft: rgba(74, 222, 128, 0.12);
+  --warning: #fbbf24;  --warning-soft: rgba(251, 191, 36, 0.12);
+  --error: #f87171;    --error-soft: rgba(248, 113, 113, 0.12);
+  --info: #60a5fa;     --info-soft: rgba(96, 165, 250, 0.12);
+  --danger-fill: #b91c1c; --on-danger: #ffffff; --danger-fill-hover: #991b1b;
+  --star: #ffd23f;
+  --money: #4ade80;
+  --online: #4ade80; --ingame: #22d3ee; --away: #fbbf24; --offline: #86a1a8;
+
+  --shadow-1: 0 16px 40px -12px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 16px 44px -8px rgba(33, 212, 237, 0.35);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --overlay: rgba(2, 8, 12, 0.72);
+  --skeleton: #0f232c;
+  --skeleton-shine: #17323d;
+  --r-common: #9aa3ae; --r-rare: #22d3ee; --r-epic: #c084fc; --r-legendary: #ffd23f;
+}
+
+/* =========================================================
+   LIGHT — «день на узбережжі»
+   ========================================================= */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef7f8;
+  --bg-glow-1: rgba(34, 211, 238, 0.18);
+  --bg-glow-2: rgba(34, 211, 238, 0.08);
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.55);
+  --surface-3: rgba(4, 40, 47, 0.06);
+  --solid: #ffffff;
+  --glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(4, 40, 47, 0.10);
+  --border-strong: #6f8e95;
+  --glass-stroke: rgba(255, 255, 255, 0.9);
+
+  --text: #06171c;
+  --text-2: #3d5a61;
+  --text-3: #557178;
+  --hard-shadow: #06171c;
+
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-pressed: #06b6d4;
+  --on-accent: #031a20;
+  --accent-text: #0e7490;
+  --accent-ui: #0891b2;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --accent-soft-strong: rgba(34, 211, 238, 0.26);
+  --accent-border: #0891b2;
+  --focus: #0e7490;
+  --glow: 0 8px 24px rgba(34, 211, 238, 0.35);
+  --heading-shadow: rgba(34, 211, 238, 0.35);
+
+  --warm: #b45309;
+  --warm-soft: #fdf0e2;
+  --gold: #a16207;
+  --hud-cyan: #0891b2;
+
+  --secondary: #7e22ce;
+  --secondary-soft: rgba(126, 34, 206, 0.1);
+
+  --success: #15803d;  --success-soft: rgba(22, 163, 74, 0.06);
+  --warning: #b45309;  --warning-soft: rgba(217, 119, 6, 0.06);
+  --error: #c81e1e;    --error-soft: rgba(220, 38, 38, 0.1);
+  --info: #1d4ed8;     --info-soft: rgba(37, 99, 235, 0.1);
+  --danger-fill: #b91c1c; --on-danger: #ffffff; --danger-fill-hover: #991b1b;
+  --star: #c2410c;
+  --money: #15803d;
+  --online: #15803d; --ingame: #0891b2; --away: #d97706; --offline: #6f8e95;
+
+  --shadow-1: 0 12px 32px -12px rgba(4, 40, 47, 0.18);
+  --shadow-2: 0 14px 36px -8px rgba(8, 145, 178, 0.3);
+  --shadow-3: 0 24px 64px rgba(4, 40, 47, 0.25);
+  --overlay: rgba(6, 23, 28, 0.5);
+  --skeleton: #dcebee;
+  --skeleton-shine: #eef7f8;
+  --r-common: #6b7380; --r-rare: #0891b2; --r-epic: #9333ea; --r-legendary: #b7791f;
+}
