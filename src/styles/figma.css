@@ -1326,3 +1326,7 @@ h1 .hl, h2 .hl, h3 .hl, .t-h1 .hl, .t-h2 .hl, .t-h3 .hl { padding-right: 0.14em;
 /* Стрічка: центр y≈829 (Figma: bbox 778–880), на 21 px вище попереднього — перехід фото/фон прикритий */
 .home .marquee-wrap { margin-top: -51px; margin-bottom: 21px; padding: 30px 0; }
 .marquee__group svg { color: var(--on-accent); stroke: currentColor; flex: none; }
+
+/* ЛР4: дві дії в блоці «Прикраси профілю» */
+.look-summary__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 599px) { .look-summary__actions { width: 100%; flex-direction: column; } .look-summary__actions .btn { width: 100%; justify-content: center; } }

@@ -38,8 +38,8 @@ export default function Auth({ mode: initial = 'login' }) {
       const s = await apiRequest('POST', reg ? '/auth/register' : '/auth/login', reg ? { email, password, nick, agree } : { email, password });
       applyState(s);
       if (reg) {
-        toast({ kind: 'success', title: `Вітаємо в Teamixy, ${s.me.nick}!`, text: 'Додайте гру й Discord — і вас зможуть знайти.' });
-        navigate('me');
+        toast({ kind: 'success', title: `Вітаємо в Teamixy, ${s.me.nick}!`, text: 'Додайте гру й Discord — і вас зможуть знайти.', action: { label: 'Налаштувати профіль', onClick: () => navigate('me') } });
+        navigate('home');
       } else {
         toast({ kind: 'success', title: `З поверненням, ${s.me.nick}` });
         navigate('home');
@@ -178,8 +178,8 @@ function GoogleNick({ data, onBack }) {
     try {
       const s = await apiRequest('POST', '/auth/google', { credential: data.credential, nick, agree });
       applyState(s);
-      toast({ kind: 'success', title: `Вітаємо в Teamixy, ${s.me.nick}!`, text: 'Додайте гру й Discord — і вас зможуть знайти.' });
-      navigate('me');
+      toast({ kind: 'success', title: `Вітаємо в Teamixy, ${s.me.nick}!`, text: 'Додайте гру й Discord — і вас зможуть знайти.', action: { label: 'Налаштувати профіль', onClick: () => navigate('me') } });
+      navigate('home');
     } catch (ex) {
       if (ex.fields && Object.keys(ex.fields).length) setErrors(ex.fields); else setErr(ex.message);
     } finally { setBusy(false); }

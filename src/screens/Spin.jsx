@@ -107,7 +107,7 @@ export default function Spin() {
           <section className="spin-coll" aria-labelledby="inv-t">
             <div className="spin-coll__head">
               <h2 id="inv-t">Колекція <span className="hl">{ownedCount}/{ITEMS.length}</span></h2>
-              <Button variant="secondary" size="sm" icon={Sparkles} onClick={() => navigate('me-look')}>Мій вигляд</Button>
+              <Button variant="secondary" size="sm" icon={Sparkles} onClick={() => navigate('me-look')}>Мої прикраси</Button>
             </div>
             <Tabs label="Тип предметів" value={tab} onChange={setTab}
               tabs={[{ value: 'all', label: 'Усе' }, ...Object.entries(TYPES).map(([v, t]) => ({ value: v, label: t.plural }))]} />

@@ -9,7 +9,7 @@ import { Banner, TitleBadge, ItemCard, HudDigits, SkinArt } from '../components/
 import { ITEMS, TYPES, RARITY, itemById } from '../data/cosmetics.js';
 
 const SECTIONS = [
-  { id: 'look', label: 'Вигляд профілю', icon: Sparkles },
+  { id: 'look', label: 'Прикраси профілю', icon: Sparkles },
   { id: 'about', label: 'Про мене', icon: UserRound },
   { id: 'games', label: 'Ігри та рівень', icon: Swords },
   { id: 'schedule', label: 'Коли граю', icon: CalendarDays },
@@ -50,8 +50,8 @@ function LookEditor({ slot }) {
 
   return (
     <div className="me-look-page">
-      <MeHead action={<Button variant="secondary" icon={ArrowLeft} onClick={() => navigate('me')}>До налаштувань</Button>} />
-      <section className="card look-card" aria-label="Вигляд профілю">
+      <MeHead action={<Button variant="ghost" size="sm" icon={ArrowLeft} onClick={() => { navigate('me'); setTimeout(() => document.getElementById('sec-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }}>Фото, нікнейм і Discord</Button>} />
+      <section className="card look-card" aria-label="Прикраси профілю">
         <Banner id={state.look.banner || 'b-dusk'} rounded={false} height={150} />
         <div className="look-card__identity">
           <Avatar nick={state.me.nick} size={96} frame={state.look.frame} photo={state.me.photo} color={state.me.color} />
@@ -240,10 +240,13 @@ function Settings() {
             <div className="look-summary__row">
               <Avatar nick={state.me.nick} size={72} frame={state.look.frame} photo={state.me.photo} color={state.me.color} />
               <div className="look-summary__text">
-                <h2 id="h-look">Вигляд профілю</h2>
+                <h2 id="h-look">Прикраси профілю</h2>
                 <p>Банер, рамка, підпис і скін — те, що бачать інші гравці</p>
               </div>
-              <Button icon={Sparkles} onClick={() => navigate('me-look')}>Змінити вигляд</Button>
+              <div className="look-summary__actions">
+                <Button icon={UserRound} onClick={() => go('about')}>Редагувати профіль</Button>
+                <Button variant="secondary" icon={Sparkles} onClick={() => navigate('me-look')}>Прикраси профілю</Button>
+              </div>
             </div>
             {state.look.skin && itemById[state.look.skin] && (
               <div className={cx('look-summary__showcase', `r-${itemById[state.look.skin].rarity}`)}>

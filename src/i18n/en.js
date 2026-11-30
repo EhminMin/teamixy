@@ -242,6 +242,7 @@ export const DICT = {
   'Андрій': 'Andrii', 'Артем': 'Artem', 'Богдан': 'Bohdan', 'Вікторія': 'Viktoriia', 'Денис': 'Denys', 'Максим': 'Maksym', 'Максим К.': 'Maksym K.', 'Марта': 'Marta',
   'Олександра': 'Oleksandra', 'Олена': 'Olena', 'Павло': 'Pavlo', 'Софія': 'Sofiia', 'Тарас': 'Taras', 'Ярослав': 'Yaroslav', 'Ігор': 'Ihor',
 };
+Object.assign(DICT, {'Прикраси профілю': 'Profile cosmetics', 'Редагувати профіль': 'Edit profile', 'Фото, нікнейм і Discord': 'Photo, nickname and Discord', 'Мої прикраси': 'My cosmetics', 'Налаштувати профіль': 'Set up profile'});
 
 const n = (s) => s;
 const plural = (num, one, many) => (Number(num) === 1 ? one : many);
