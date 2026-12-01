@@ -136,8 +136,8 @@ export default function Home() {
           <div className="promo-card promo-spin">
             <PhotoBg name="banner-grid" />
             <div className="promo-card__body">
-              <span className="eyebrow">Крутка дня</span>
-              <h3 className="t-h2">{freeReady ? <>Безкоштовна <span className="hl">крутка</span></> : <>Крути за <span className="hl">{ECONOMY.spinCost}</span></>}</h3>
+              <span className="eyebrow">Спроба дня</span>
+              <h3 className="t-h2">{freeReady ? <>Безкоштовна <span className="hl">рулетка</span></> : <>Крути за <span className="hl">{ECONOMY.spinCost}</span></>}</h3>
               <p className="t-body-s promo__lead">Вибивай прикраси для профілю: банери, рамки, підписи й скіни</p>
               <div className="promo-spin__row">
                 <div className="promo-spin__items">

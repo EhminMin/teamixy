@@ -24,7 +24,7 @@ const NOTIFY = [
   { k: 'invites', label: 'Запрошення', text: 'Коли хтось пропонує зіграти або відповідає на ваш запит' },
   { k: 'reminders', label: 'Нагадування про гру', text: 'За 30 хвилин до домовленого часу' },
   { k: 'reviews', label: 'Відгуки', text: 'Коли можна оцінити тіммейта після гри (48 годин)' },
-  { k: 'news', label: 'Новини й ліміти', text: 'Нові предмети в крутках і щоденна безкоштовна крутка' },
+  { k: 'news', label: 'Новини й ліміти', text: 'Нові предмети в рулетці і щоденна безкоштовна спроба' },
 ];
 
 function MeHead({ action }) {
@@ -59,7 +59,7 @@ function LookEditor({ slot }) {
             <span className="look-card__nick">{state.me.nick}</span>
             {state.look.title ? <TitleBadge id={state.look.title} /> : <span className="t-caption subtle">Без підпису</span>}
           </div>
-          <Button variant="gold" icon={Sparkles} onClick={() => navigate('spin')}>Крутки · {state.coins}</Button>
+          <Button variant="gold" icon={Sparkles} onClick={() => navigate('spin')}>Рулетка · {state.coins}</Button>
         </div>
         <div className="look-card__picker">
           <div className="look-seg">
@@ -78,7 +78,7 @@ function LookEditor({ slot }) {
               const on = state.look.banner === i.id; const has = owned(i.id);
               return <ItemCard key={i.id} id={i.id} as="button" type="button" owned={has} equipped={on} aria-pressed={on} aria-disabled={!has}
                 aria-label={`${i.name}, ${RARITY[i.rarity].label}${on ? ', одягнено' : ''}${has ? '' : ', ще не вибито'}`}
-                onClick={() => has ? dispatch({ type: 'equip', item: i.id }) : toast({ kind: 'info', title: `«${i.name}» ще не вибито`, text: 'Цей банер можна отримати в крутках.' })} />;
+                onClick={() => has ? dispatch({ type: 'equip', item: i.id }) : toast({ kind: 'info', title: `«${i.name}» ще не вибито`, text: 'Цей банер можна отримати в рулетці.' })} />;
             })}
             {(slot === 'frame' || slot === 'title') && mine.map((i) => {
               const on = state.look[slot] === i.id;
@@ -96,8 +96,8 @@ function LookEditor({ slot }) {
               return <ItemCard key={i.id} id={i.id} as="button" type="button" equipped={on} aria-pressed={on} onClick={() => dispatch({ type: 'equip', item: i.id })} />;
             })}
           </div>
-          <p className="look-card__count">У колекції {mine.length} з {all.length}{slot === 'banner' ? ' банерів' : ''}. Решту — у крутках.</p>
-          {slot === 'banner' && <Button size="sm" variant="secondary" icon={Sparkles} className="look-card__more" onClick={() => navigate('spin')}>Вибити ще в крутках</Button>}
+          <p className="look-card__count">У колекції {mine.length} з {all.length}{slot === 'banner' ? ' банерів' : ''}. Решту — у рулетці.</p>
+          {slot === 'banner' && <Button size="sm" variant="secondary" icon={Sparkles} className="look-card__more" onClick={() => navigate('spin')}>Вибити ще в рулетці</Button>}
         </div>
       </section>
     </div>

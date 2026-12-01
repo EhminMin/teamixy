@@ -487,13 +487,13 @@ app.delete('/api/account', needUser, wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
-/* ---- Крутки ---- */
+/* ---- Рулетка ---- */
 app.post('/api/spin', needUser, wrap(async (req, res) => {
   const free = !!req.body.free;
   const result = await tx(async (db) => {
     const u = await db.one('SELECT coins, inventory, last_free_spin FROM users WHERE id = $1 FOR UPDATE', [req.userId]);
     if (free) {
-      if (u.last_free_spin && now() - u.last_free_spin < ECONOMY.freeEveryH * H) fail(409, 'Безкоштовна крутка ще недоступна');
+      if (u.last_free_spin && now() - u.last_free_spin < ECONOMY.freeEveryH * H) fail(409, 'Безкоштовна спроба ще недоступна');
     } else if (u.coins < ECONOMY.spinCost) fail(409, 'Не вистачає монет');
     const item = rollItem(() => crypto.randomInt(0, 1_000_000) / 1_000_000);
     const dup = u.inventory.includes(item.id);

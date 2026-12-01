@@ -33,7 +33,7 @@ export function Notifier({ route }) {
       if (reviewOpen(m)) { keys.add('rev:' + m.id); if (n.reviews) events.push(['rev:' + m.id, { kind: 'info', title: `Оцініть гру з ${nick(m.player)}`, text: `+${ECONOMY.review} монет за відгук`, action: { label: 'Оцінити', onClick: () => navigate(`review-${m.id}`) } }]); }
     }
     const freeReady = !state.lastFreeSpin || Date.now() >= state.lastFreeSpin + ECONOMY.freeEveryH * 3600e3;
-    if (freeReady) { keys.add('spin:' + state.lastFreeSpin); if (n.news) events.push(['spin:' + state.lastFreeSpin, { kind: 'info', title: 'Безкоштовна крутка доступна', action: { label: 'Крутити', onClick: () => navigate('spin') } }]); }
+    if (freeReady) { keys.add('spin:' + state.lastFreeSpin); if (n.news) events.push(['spin:' + state.lastFreeSpin, { kind: 'info', title: 'Безкоштовна спроба доступна', action: { label: 'Крутити', onClick: () => navigate('spin') } }]); }
     for (const [id, t] of Object.entries(state.dms)) {
       const last = t.messages[t.messages.length - 1];
       if (!last || last.from === 'me') continue;

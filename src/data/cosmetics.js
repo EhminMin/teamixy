@@ -2,7 +2,7 @@ import { getLook } from '../state/registry.js';
 // Косметика Teamixy: банери, рамки аватарок, підписи (титули) і скіни для вітрини профілю.
 // Це внутрішні предмети Teamixy. Вони НЕ передаються в CS2/Valorant тощо
 // (інтеграції з API ігор немає — див. обмеження лаб. 2). Монети — внутрішні, безкоштовні,
-// без реальних грошей: їх дають щоденна крутка, відгуки й зіграні ігри.
+// без реальних грошей: їх дають щоденна спроба, відгуки й зіграні ігри.
 
 export const RARITY = {
   common:    { id: 'common',    label: 'Звичайний',   weight: 55 },
@@ -56,11 +56,11 @@ export const itemChance = (item) => RARITY[item.rarity].weight / ITEMS.filter((i
 
 export const ECONOMY = {
   start: 350,        // стартові монети
-  spinCost: 100,     // ціна крутки
+  spinCost: 100,     // ціна спроби
   duplicate: 25,     // повтор → монети
   review: 50,        // за відгук після гри
   game: 10,          // за підтверджену гру
-  freeEveryH: 24,    // безкоштовна крутка раз на добу
+  freeEveryH: 24,    // безкоштовна спроба раз на добу
 };
 
 export function rollItem(rand = Math.random) {

@@ -101,7 +101,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .btn:hover .btn__arrow svg { animation: none; } }
 
-/* 3. Промо «Крутка дня»: заголовок і підпис читаються на фото */
+/* 3. Промо «Спроба дня»: заголовок і підпис читаються на фото */
 .promo-spin .photo-bg::after { background: linear-gradient(90deg, rgba(5, 14, 20, 0.78) 0%, rgba(5, 14, 20, 0.35) 55%, rgba(5, 14, 20, 0) 85%), linear-gradient(180deg, rgba(5, 14, 20, 0) 55%, rgba(5, 14, 20, 0.8) 100%); }
 .promo-spin .promo-card__body > .t-h2 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff; }
 .promo-spin .promo-card__body > .t-h2 .hl { color: #67e8f9; -webkit-text-fill-color: #67e8f9; }

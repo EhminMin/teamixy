@@ -38,7 +38,7 @@ import { useStore } from './state/store.jsx';
 import { Button, EmptyState } from './components/ui.jsx';
 import { Notifier } from './components/notifier.jsx';
 
-const TITLES = { login: 'Вхід', register: 'Реєстрація', forgot: 'Відновлення пароля', reset: 'Новий пароль', ...Object.fromEntries(Object.entries(INFO_PAGES).map(([k, v]) => [k, v.title])), home: 'Головна', search: 'Пошук', results: 'Результати', player: 'Профіль гравця', games: 'Ігри', invite: 'Запрошення', review: 'Відгук', me: 'Мій профіль', system: 'Дизайн-система', chat: 'Чат', dm: 'Приватні', spin: 'Крутки' };
+const TITLES = { login: 'Вхід', register: 'Реєстрація', forgot: 'Відновлення пароля', reset: 'Новий пароль', ...Object.fromEntries(Object.entries(INFO_PAGES).map(([k, v]) => [k, v.title])), home: 'Головна', search: 'Пошук', results: 'Результати', player: 'Профіль гравця', games: 'Ігри', invite: 'Запрошення', review: 'Відгук', me: 'Мій профіль', system: 'Дизайн-система', chat: 'Чат', dm: 'Приватні', spin: 'Рулетка' };
 
 function Splash({ offline, onRetry }) {
   return (

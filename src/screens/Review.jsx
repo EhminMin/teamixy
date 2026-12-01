@@ -55,7 +55,7 @@ export default function Review({ id }) {
               <div className="stack"><span className="t-caption muted">Стало</span><span className="rep-change__v accent t-num">{repNow.avg.toFixed(1)}</span><span className="t-caption muted">{repNow.count} {reviewsWord(repNow.count)}</span></div>
             </div>
           )}
-          {done.kind === 'review' && <div className="success-card__coins"><CoinHud /><b>+{ECONOMY.review} монет на крутки</b></div>}
+          {done.kind === 'review' && <div className="success-card__coins"><CoinHud /><b>+{ECONOMY.review} монет на рулетку</b></div>}
           {done.reliable && <Tag tone="accent" icon={BookmarkCheck}>{p.nick} у ваших надійних тіммейтах</Tag>}
           <div className="success-card__actions">
             <Button arrow onClick={() => navigate(`player-${p.id}`)}>Профіль {p.nick}</Button>

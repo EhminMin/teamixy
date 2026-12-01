@@ -46,7 +46,7 @@ export default function Spin() {
       r = await apiRequest('POST', '/spin', { free }); // предмет випадає на сервері
     } catch (e) {
       setSpinning(false);
-      toast({ kind: 'error', title: 'Крутка не вдалася', text: e.message });
+      toast({ kind: 'error', title: 'Спроба не вдалася', text: e.message });
       return;
     }
     const items = fillReel(r.item);
@@ -78,7 +78,7 @@ export default function Spin() {
   return (
     <div className="spin-page">
       <div className="me-head__titles spin-head">
-        <span className="eyebrow">Крутки</span>
+        <span className="eyebrow">Рулетка</span>
         <h1 className="me-head__title">Вибий собі <span className="hl">стиль</span></h1>
       </div>
 
@@ -94,7 +94,7 @@ export default function Spin() {
             </div>
             <div className="spin-actions">
               <Button variant="gold" size="lg" icon={Sparkles} disabled={!freeReady || spinning} onClick={() => start(true)}>
-                {freeReady ? 'Безкоштовна крутка' : `Наступна через ${timeLeft(nextFree - Date.now())}`}
+                {freeReady ? 'Безкоштовна спроба' : `Наступна через ${timeLeft(nextFree - Date.now())}`}
               </Button>
               <Button size="lg" arrow disabled={!canPay || spinning} loading={false} onClick={() => start(false)}>
                 {spinning ? 'Крутимо…' : `Крутити · ${ECONOMY.spinCost}`}
@@ -143,7 +143,7 @@ export default function Spin() {
           <section className="card spin-earn" aria-labelledby="earn-t">
             <h2 id="earn-t" className="spin-side__h">Як заробити</h2>
             <ul className="earn">
-              <li>Щоденна крутка<b>FREE</b></li>
+              <li>Щоденна спроба<b>FREE</b></li>
               <li>Відгук після гри<b>+{ECONOMY.review}</b></li>
               <li>Повтор предмета<b>+{ECONOMY.duplicate}</b></li>
             </ul>

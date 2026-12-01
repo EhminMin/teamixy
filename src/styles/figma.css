@@ -245,7 +245,7 @@
 .home .section-head .link-arrow { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--text); gap: 6px; }
 .home section.stack { gap: 24px !important; }
 
-/* «Сьогодні в лобі» (Figma: Крутка дня (фото), Чат (фото)) */
+/* «Сьогодні в лобі» (Figma: Спроба дня (фото), Чат (фото)) */
 .promo { display: grid; grid-template-columns: 776px 400px; gap: 24px; }
 .promo-card { position: relative; isolation: isolate; overflow: hidden; height: 440px; min-height: 440px; padding: 0; display: block; border-radius: 28px; background: var(--bg); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: none; color: #f2fbfc; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .photo-bg { position: absolute; inset: 0; z-index: -1; display: block; overflow: hidden; }
@@ -1253,7 +1253,7 @@ html, body { overflow-x: clip; }
 .ncard:hover .ncard__go, .ncard:focus-visible .ncard__go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* Кнопка «Знайти гравців» у швидкому пошуку: текст по центру, стрілка біля правого краю */
 .quick > .btn { position: relative; justify-content: center; padding: 0 56px; }
-.quick > .btn .btn__arrow { position: absolute; right: 6px; top: calc(50% - 20px); width: 40px; height: 40px; margin: 0; }
+.quick > .btn .btn__arrow { position: absolute; right: 6px; top: 50%; width: 40px; height: 40px; margin: 0; }
 /* Приховані гравці в чаті */
 .chat-hidden { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; }
 .chat-hidden__note { margin: 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-2); }

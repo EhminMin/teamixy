@@ -74,7 +74,7 @@ const NAV = [
   { to: 'home', label: 'Головна', icon: Home, match: ['home'] },
   { to: 'search', label: 'Пошук', icon: Search, match: ['search', 'results', 'player'] },
   { to: 'chat', label: 'Чат', icon: MessageSquare, match: ['chat', 'dm'] },
-  { to: 'spin', label: 'Крутки', icon: Sparkles, match: ['spin'], desktopOnly: true },
+  { to: 'spin', label: 'Рулетка', icon: Sparkles, match: ['spin'], desktopOnly: true },
   { to: 'games', label: 'Ігри', icon: Swords, match: ['games', 'invite', 'review'] },
   { to: 'me', label: 'Профіль', icon: UserRound, match: ['me'] },
 ];
@@ -179,7 +179,7 @@ export function PageHeader({ eyebrow, title, actions, back }) {
 /* ---------- Футер (Figma: Footer / Desktop) ---------- */
 export function SiteFooter({ anon }) {
   const cols = [
-    ['Платформа', anon ? [['Увійти', 'login'], ['Реєстрація', 'register']] : [['Пошук гравців', 'search'], ['Чат', 'chat'], ['Крутки', 'spin'], ['Мої ігри', 'games'], ['Профіль', 'me']]],
+    ['Платформа', anon ? [['Увійти', 'login'], ['Реєстрація', 'register']] : [['Пошук гравців', 'search'], ['Чат', 'chat'], ['Рулетка', 'spin'], ['Мої ігри', 'games'], ['Профіль', 'me']]],
     ['Спільнота', [['Правила чату', 'rules'], ['Безпека й скарги', 'safety'], ['Рейтинг і відгуки', 'ratings']]],
     ['Підтримка', [['Допомога', 'help'], ['Написати нам', 'contact'], ['Політика приватності', 'privacy'], ['Умови користування', 'terms']]],
   ];

@@ -101,17 +101,20 @@
 [data-theme='light'] .home-hero::before { background: linear-gradient(90deg, rgba(10, 52, 66, 0.58) 0%, rgba(10, 52, 66, 0.26) 42%, rgba(10, 52, 66, 0) 78%) !important; }
 
 /* Кнопки зі стрілкою: стрілка завжди притиснута до правого краю, підпис по центру (як у Figma) */
-.btn--arrow { position: relative; justify-content: center; padding-left: 50px !important; padding-right: 50px !important; }
-.btn--lg.btn--arrow { padding-left: 58px !important; padding-right: 58px !important; }
-.btn--sm.btn--arrow { padding-left: 40px !important; padding-right: 40px !important; }
-.btn--arrow .btn__arrow { position: absolute; right: 6px; top: 50%; translate: 0 -50%; transform: none; margin: 0; }
-.btn--sm.btn--arrow .btn__arrow { right: 4px; }
+/* Розміри з компонента Button у Figma: Sm 36/14/40 · Md 44/18/48 · Lg 52/24/56, стрілка 24/32/40, радіус 7/7/8, відступ 6 */
+.btn--arrow { position: relative; justify-content: center; padding-left: 18px !important; padding-right: 48px !important; }
+.btn--lg.btn--arrow { padding-left: 24px !important; padding-right: 56px !important; }
+.btn--sm.btn--arrow { padding-left: 14px !important; padding-right: 40px !important; }
+.btn--block.btn--arrow, .btn--arrow[style*="width: 100%"], .search-summary__card > .btn--arrow, .mobile-cta .btn--arrow { padding-left: 48px !important; }
+.btn--lg.btn--block.btn--arrow, .search-summary__card > .btn--lg.btn--arrow, .mobile-cta .btn--lg.btn--arrow { padding-left: 56px !important; }
+.btn--arrow .btn__arrow { position: absolute; right: 6px; top: 50%; translate: 0 -50%; transform: none; margin: 0; width: 32px; height: 32px; border-radius: 7px; }
+.btn--lg.btn--arrow .btn__arrow { width: 40px; height: 40px; border-radius: 8px; }
+.btn--sm.btn--arrow .btn__arrow { width: 24px; height: 24px; border-radius: 7px; }
+.btn--arrow > :not(.btn__arrow):not(svg) { line-height: 1; }
 .btn--arrow:hover .btn__arrow { transform: none; }
-/* Промо-кнопка «Крутити» має static-позиціювання з макета: стрілка лишається в потоці, одразу після підпису */
-.promo__go .btn__arrow { position: static !important; transform: none !important; translate: none !important; }
-.promo__go.btn--arrow { padding-right: 6px !important; }
 
-/* Промо «Крутка дня» на телефоні: під заголовком підпис про прикраси, кнопка після нього, без порожнього місця */
+
+/* Промо «Спроба дня» на телефоні: під заголовком підпис про прикраси, кнопка після нього, без порожнього місця */
 @media (max-width: 767px) {
   .promo-card.promo-spin, .promo-card.promo-spin .promo-card__body { height: auto !important; min-height: 0 !important; }
   .promo-card.promo-spin .promo-card__body { position: relative !important; inset: auto !important; display: flex !important; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 20px 22px !important; }
@@ -119,7 +122,7 @@
   .promo-spin .promo__lead { display: block !important; position: static !important; margin: 0 !important; max-width: 300px; font-size: 15px; line-height: 22px; }
   .promo-spin__items { display: none !important; }
   .promo-spin__row { margin: 6px 0 0 !important; padding: 0 !important; }
-  .promo-card.promo-spin .promo-card__body .promo__go { position: static !important; }
+  .promo-card.promo-spin .promo-card__body .promo__go { position: relative !important; }
 }
 
 /* Мій профіль: одягнений скін видно у блоці «Вигляд профілю», як вітрину на сторінці гравця */
@@ -128,7 +131,12 @@
 .look-summary__skin-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 @media (max-width: 599px) { .look-summary__showcase { flex-direction: column; align-items: stretch; margin: 16px 16px 0; } .look-summary__skin { width: 100%; height: auto; aspect-ratio: 5 / 2; } }
 
-.promo__go.btn--arrow { padding-left: 20px !important; }
+.promo__go.btn--arrow, .promo-card .promo-card__body .promo__go.btn--arrow { position: relative !important; height: 52px; padding: 0 56px 0 24px !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+.promo__go.btn--arrow .btn__arrow { width: 40px; height: 40px; border-radius: 8px; }
+@media (max-width: 767px) {
+  .promo__go.btn--arrow, .promo-card .promo-card__body .promo__go.btn--arrow { height: 44px; padding: 0 48px 0 18px !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+  .promo__go.btn--arrow .btn__arrow { width: 32px; height: 32px; border-radius: 7px; }
+}
 
 /* Мобільний футер: перемикач мови окремим рядком під копірайтом, ліворуч (кнопка «вгору» праворуч його не закриває) */
 .footer-lang-m { display: none !important; }

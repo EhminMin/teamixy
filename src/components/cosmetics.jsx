@@ -193,7 +193,7 @@ export function HudDigits({ value, digits = 6 }) {
 export function CoinHud() {
   const { state } = useStore();
   return (
-    <Link to="spin" className="coin-hud" aria-label={`${state.coins} монет — відкрити крутки`} title="Монети Teamixy · крутки">
+    <Link to="spin" className="coin-hud" aria-label={`${state.coins} монет — відкрити рулетку`} title="Монети Teamixy · рулетка">
       <Coins aria-hidden="true" /><HudDigits value={state.coins} digits={0} />
     </Link>
   );
