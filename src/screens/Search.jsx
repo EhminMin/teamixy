@@ -19,7 +19,7 @@ export function FilterControls({ compact }) {
       <fieldset className="fs">
         <legend className="field__label">Гра</legend>
         <div className={compact ? 'game-picker game-picker--compact' : 'game-picker game-picker--wide'}>
-          {(compact ? GAMES.slice(0, 6) : GAMES).map((g) => (
+          {GAMES.map((g) => (
             <button key={g.id} type="button" className="game-pick" aria-pressed={f.game === g.id} onClick={() => set({ game: g.id, gameMode: 'any', levelMin: null, levelMax: null })}>
               <GameBadge id={g.id} /><span className="stack" style={{ alignItems: 'flex-start', minWidth: 0 }}><span className="ellipsis" style={{ maxWidth: '100%' }}>{g.label}</span>{!compact && <span className="t-caption muted">{g.genre}</span>}</span>
             </button>

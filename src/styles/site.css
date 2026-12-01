@@ -144,3 +144,11 @@
   .site-footer__bottom { display: flex !important; flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 0; }
   .footer-lang-m { display: inline-flex !important; }
 }
+
+/* Головна, «Сьогодні в лобі»: картки нижчі (390 замість 440), щоб не було порожнечі між текстом і предметами (як у Figma) */
+@media (min-width: 1024px) {
+  .promo-card, .promo-card__body { min-height: 390px !important; }
+  .promo-card { height: auto !important; }
+  .promo-chat .chat-peek { margin-top: auto; }
+  .promo-chat .promo-card__body > .btn { margin-top: 24px; }
+}
