@@ -152,3 +152,6 @@
   .promo-chat .chat-peek { margin-top: auto; }
   .promo-chat .promo-card__body > .btn { margin-top: 24px; }
 }
+
+/* Рулетка: смужка кольору рідкості знизу, як на картках промо */
+.reel__track .item { border-bottom: 3px solid var(--rc) !important; }
