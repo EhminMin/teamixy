@@ -134,7 +134,7 @@ export default function Home() {
         <section className="promo" aria-labelledby="lobby-title">
           <h2 id="lobby-title" className="sr-only">Сьогодні в лобі</h2>
           <div className="promo-card promo-spin">
-            <PhotoBg name="banner-grid" />
+            <PhotoBg name="promo-night" />
             <div className="promo-card__body">
               <span className="eyebrow">Спроба дня</span>
               <h3 className="t-h2">{freeReady ? <>Безкоштовна <span className="hl">рулетка</span></> : <>Крути за <span className="hl">{ECONOMY.spinCost}</span></>}</h3>
